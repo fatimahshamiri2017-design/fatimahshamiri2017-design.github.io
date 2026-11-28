@@ -1023,7 +1023,8 @@ function quiz(l,p){const m=mem["q"+p]=mem["q"+p]||{};const n=Object.keys(m).leng
 return `<p class="small">اختر الإجابة الصحيحة، وستعرف النتيجة فورًا.</p>`+l.quiz.map((q,i)=>`<div class="card q"><b><span class="qn">${i+1}</span>${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button class="opt ${m[i]!=null?(j===q[2]?"right":m[i]===j?"wrong":""):""}" data-qz="${p}" data-q="${i}" data-o="${j}" ${m[i]!=null?"disabled":""}>${o}</button>`).join("")}</div>${m[i]!=null?`<div class="why">${m[i]===q[2]?"✔️ أحسنت! ":"✖️ الإجابة الصحيحة: "+q[1][q[2]]+". "}${q[3]}</div>`:""}</div>`).join("")+(n===l.quiz.length?`<div class="key">نتيجتك: ${sc} من ${l.quiz.length} ${sc===l.quiz.length?"🏆 ممتاز!":sc>=3?"👍 جيد جدًّا":"💪 راجع الدرس وحاول مرة أخرى"}</div><button class="btn ghost" style="margin-top:10px" data-retry="${p}">أعد الاختبار القصير</button>`:"")}
 /* ---------- الفيديو التفاعلي ---------- */
 const synth=window.speechSynthesis;let arVoice=null;
-function pickVoice(){try{const vs=synth.getVoices();arVoice=vs.find(v=>/^ar/i.test(v.lang))||null}catch(e){}}
+function pickVoice(){try{const vs=synth.getVoices().filter(v=>/^ar/i.test(v.lang)||/arab/i.test(v.name));const rank=v=>(/natural|online|neural/i.test(v.name)?4:0)+(/ar-SA/i.test(v.lang)?2:0)+(v.localService?1:0);vs.sort((a,b)=>rank(b)-rank(a));arVoice=vs[0]||null}catch(e){}}
+let voicesTried=0;function ensureVoice(){if(!synth||arVoice)return;pickVoice();if(!arVoice&&voicesTried++<10)setTimeout(()=>{pickVoice();if(V&&document.getElementById("vid"))drawVid();if(!arVoice)ensureVoice()},400)}
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
 function hush(){try{synth&&synth.cancel()}catch(e){}clearTimeout(V&&V.tm)}
 function speak(t,cb){const tok=V.tok;let fired=false;const go=()=>{if(fired||tok!==V.tok)return;fired=true;cb()};
@@ -1037,13 +1038,13 @@ let ov="";
 if(V.end)ov=`<div class="vq"><div class="box" style="text-align:center"><h3>🎉 أحسنت! أنهيت مشاهدة الفيديو</h3><p class="small">حصلت على ١٠ نقاط</p><div class="row" style="justify-content:center"><button class="btn" data-v="restart">↺ شاهد مرة أخرى</button><button class="btn alt" data-tab="1">📖 انتقل إلى الدرس</button></div></div></div>`;
 else if(sc.q&&V.wait){const q=sc.q,a=V.ans;ov=`<div class="vq"><div class="box"><h3>❓ ${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button class="opt ${a!=null?(j===q[2]?"right":a===j?"wrong":""):""}" data-vq="${j}" ${a!=null?"disabled":""}>${o}</button>`).join("")}</div>${a!=null?`<div class="why">${a===q[2]?"✔️ أحسنت! ":"✖️ "}${q[3]}</div><button class="btn" style="margin-top:10px" data-v="cont">متابعة ▶</button>`:""}</div></div>`}
 else if(!V.play&&V.i===0&&!V.started)ov=`<button class="startov" data-v="play" aria-label="تشغيل الفيديو"><b>▶</b></button>`;
-const so=ov.startsWith('<button class="startov"');el.innerHTML=`<div class="sw"><div class="stage set-${sc.set}">${stageHTML(sc)}${so?ov:""}</div>${so?"":ov}</div><div class="cap" aria-live="polite">${sc.t}</div><div class="ctrl"><button data-v="prev" aria-label="المشهد السابق">⏭</button><button class="playb" data-v="${V.play?"pause":"play"}" aria-label="${V.play?"إيقاف مؤقت":"تشغيل"}">${V.play?"⏸":"▶"}</button><button data-v="next" aria-label="المشهد التالي">⏮</button><div class="segs">${V.l.video.map((_,j)=>`<i class="${j<V.i?"on":j===V.i?"cur":""}"></i>`).join("")}</div><button data-v="mute" aria-label="الصوت">${V.mute?"🔇":"🔊"}</button></div>${V.play&&!V.mute&&synth&&!arVoice?'<p class="small" style="margin:6px 0 0">لم نجد صوتًا عربيًا في هذا الجهاز، فقد لا تسمع التعليق؛ تابع النص المكتوب.</p>':""}`}
+const so=ov.startsWith('<button class="startov"');el.innerHTML=`<div class="sw"><div class="stage set-${sc.set}">${stageHTML(sc)}${so?ov:""}</div>${so?"":ov}</div><div class="cap" aria-live="polite">${sc.t}</div><div class="ctrl"><button data-v="prev" aria-label="المشهد السابق">⏭</button><button class="playb" data-v="${V.play?"pause":"play"}" aria-label="${V.play?"إيقاف مؤقت":"تشغيل"}">${V.play?"⏸":"▶"}</button><button data-v="next" aria-label="المشهد التالي">⏮</button><div class="segs">${V.l.video.map((_,j)=>`<i class="${j<V.i?"on":j===V.i?"cur":""}"></i>`).join("")}</div><button data-v="mute" aria-label="الصوت">${V.mute?"🔇":"🔊"}</button></div>${V.play&&!V.mute&&synth&&!arVoice&&voicesTried>=10?'<p class="small" style="margin:6px 0 0">🔇 لا يوجد صوت عربي مثبّت في هذا الجهاز، لذلك لا تسمع التعليق. تابع النص المكتوب، أو ثبّت صوتًا عربيًا من إعدادات الجهاز.</p>':""}`}
 function runScene(){hush();V.tok++;const sc=V.l.video[V.i];V.ans=null;
 if(sc.q){V.wait=true;drawVid();if(V.play)speak(sc.t,()=>{});return}
 V.wait=false;drawVid();if(V.play)speak(sc.t,nextScene)}
 function nextScene(){if(V.i<V.l.video.length-1){V.i++;runScene()}else finishVid()}
 function finishVid(){hush();V.play=false;V.end=true;if(!S.done[V.p+"-v"]){S.done[V.p+"-v"]=true;save();points()}drawVid()}
-function vCtl(c){if(c==="play"){V.play=true;V.started=true;V.end=false;runScene()}
+function vCtl(c){ensureVoice();if(c==="play"){V.play=true;V.started=true;V.end=false;runScene()}
 else if(c==="pause"){V.play=false;hush();V.tok++;drawVid()}
 else if(c==="next"){if(V.i<V.l.video.length-1){V.i++;runScene()}else finishVid()}
 else if(c==="prev"){V.end=false;if(V.i>0)V.i--;runScene()}
@@ -1083,7 +1084,7 @@ if(t.id==="startEx"&&u){const md=modal(`<h3>هل أنت مستعد؟</h3><p>سي
 if(d.ex!=null&&u){S.ex[u.id].ans[+d.ex]=+d.o;save();t.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.toggle("pick",b===t));upd(u);return}
 if(t.id==="submitEx"&&u){const left=u.exam.length-Object.keys(S.ex[u.id].ans).length;const md=modal(`<h3>تسليم الاختبار</h3><p>${left?`لم تُجب عن ${left} من الأسئلة. `:"أجبت عن جميع الأسئلة. "}هل تريد التسليم الآن؟</p><div class="row"><button class="btn" id="go">سلّم</button><button class="btn ghost" id="no">أكمل الحل</button></div>`);md.querySelector("#no").onclick=()=>md.remove();md.querySelector("#go").onclick=()=>{md.remove();finish(u,false)}}});
 window.addEventListener("hashchange",route);route();
-if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.host)){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&!/claude|anthropic/.test(location.host)){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 }
 </script>
 </body>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحيوانات من حولنا</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f2b6b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, clear — a science workbook for 8-year-olds
+   IDEA: the school science notebook — lesson pages, sticker-like activities, an exam sheet with a clock
+   PICTURE: a savanna scene with the unit's animals on the home screen; activities are the picture inside lessons
+   COLOUR and TYPE: sand ground, ochre sun, deep indigo ink, the book's pink as accent; Baloo Bhaijaan 2 + Tajawal
+   LAYOUT: one column up to 1000px, big tap targets, sticky timer during the exam */
+:root{color-scheme:light dark;
+--bg:light-dark(#fdf6e9,#17162a);--card:light-dark(#ffffff,#221f3a);--ink:light-dark(#2a2540,#f3eee2);
+--muted:light-dark(#6b6480,#b8b2c9);--line:light-dark(#ecdfc6,#38345c);--ochre:#e8892b;--pink:light-dark(#d6246e,#ff5c9d);
+--indigo:light-dark(#2f2b6b,#a9a6ff);--ok:light-dark(#18864e,#4fd08a);--okbg:light-dark(#e3f6ea,#173a2a);
+--bad:light-dark(#c83a3a,#ff7b7b);--badbg:light-dark(#fde7e7,#3d1d25);--soft:light-dark(#fff1d9,#2b2745)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:21px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.top{background:var(--indigo);color:#fff;padding:10px 0}
+:root .top{background:light-dark(#2f2b6b,#24215a)}
+.top .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.top a{color:#fff;text-decoration:none;font-weight:700}
+.pts{background:rgba(255,255,255,.15);border-radius:99px;padding:4px 14px;font-size:15px;white-space:nowrap}
+.hero{background:linear-gradient(180deg,light-dark(#ffd98f,#3a2f63),light-dark(#f7b85a,#2a2450));padding:28px 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:end}
+.hero p{margin:0 0 14px;color:light-dark(#4a3418,#e8dcff)}
+.tag{display:inline-block;background:var(--pink);color:#fff;border-radius:99px;padding:2px 14px;font-weight:700;font-size:15px;margin-bottom:10px}
+.scene{width:100%;height:auto;display:block}
+.bar{height:14px;background:light-dark(#fff3,#0003);border-radius:99px;overflow:hidden;border:2px solid light-dark(#fff8,#fff2)}
+.bar i{display:block;height:100%;background:var(--pink);border-radius:99px;transition:width .5s}
+.band{padding:clamp(24px,4vw,48px) 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px}
+.lcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .15s}
+.lcard:hover{transform:translateY(-3px)}
+.lnum{font-family:"Baloo Bhaijaan 2";font-size:46px;line-height:1;color:var(--ochre)}
+.lcard .bar{background:var(--soft);border-color:var(--line)}
+.small{font-size:15px;color:var(--muted)}
+.examcard{background:var(--indigo);color:#fff;border:0}
+.examcard .small{color:#dcd9ff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 22px;border-radius:14px;border:0;background:var(--pink);color:#fff;font-weight:700;text-decoration:none;font-size:17px}
+.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.btn.alt{background:var(--ochre)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button{min-height:46px;padding:6px 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.tabs button[aria-selected=true]{background:var(--indigo);border-color:var(--indigo);color:light-dark(#fff,#17162a)}
+.lhead{background:var(--soft);padding:24px 0 6px;border-bottom:2px solid var(--line)}
+.sec{margin-bottom:18px}
+.sec .em{font-size:40px;line-height:1;float:inline-start;margin-inline-end:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:2px solid var(--line);border-radius:99px;padding:4px 14px;min-height:44px;font-weight:500}
+.chip b{font-size:24px;font-weight:400}
+.key{background:light-dark(#fff4c2,#3a3420);border:2px dashed var(--ochre);border-radius:18px;padding:16px 20px;font-weight:700;font-size:18px}
+.info{background:light-dark(#e8f3ff,#1e2a44);border-radius:18px;padding:16px 20px}
+.cycle{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700}
+.cycle span{background:var(--card);border-radius:12px;padding:6px 12px;border:2px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:var(--soft);font-size:15px}
+td.e{font-size:30px;width:56px;text-align:center}
+details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.act{margin-bottom:20px}
+.pool{display:flex;flex-wrap:wrap;gap:10px;min-height:60px;padding:12px;border-radius:16px;background:var(--soft);margin:10px 0}
+.item{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:6px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.item .e{font-size:28px}
+.item.sel{border-color:var(--pink);box-shadow:0 0 0 3px light-dark(#f9c6dc,#5a1d3a);transform:scale(1.05)}
+.item.ok{border-color:var(--ok);background:var(--okbg);cursor:default}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.bin{border:3px dashed var(--line);border-radius:18px;padding:12px;min-height:110px;background:var(--card);text-align:start;display:flex;flex-direction:column;gap:8px}
+.bin h4{margin:0;font-size:18px;font-family:"Baloo Bhaijaan 2"}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+.bin .in span{font-size:15px;background:var(--okbg);border-radius:10px;padding:2px 8px}
+.shake{animation:sh .4s;border-color:var(--bad)!important}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.match .item{width:100%;justify-content:flex-start}
+.msg{min-height:28px;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.fill p{margin:10px 0;line-height:2.4}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:4px 10px}
+select.ok{border-color:var(--ok);background:var(--okbg)}select.bad{border-color:var(--bad);background:var(--badbg)}
+textarea{width:100%;font:inherit;font-size:16px;min-height:100px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;resize:vertical}
+.q{margin-bottom:14px}
+.q .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:8px}
+.opt{min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:8px 14px;text-align:start;font-weight:500}
+.opt.pick{border-color:var(--indigo);background:light-dark(#e9e8ff,#2e2b5e);font-weight:700}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.why{margin-top:8px;font-size:15px;color:var(--muted)}
+.done-badge{display:inline-block;background:var(--okbg);color:var(--ok);border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700}
+.timer{position:sticky;top:0;z-index:5;background:var(--indigo);color:light-dark(#fff,#17162a);padding:10px 0;box-shadow:0 4px 12px #0002}
+.timer .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.clock{font-family:"Baloo Bhaijaan 2";font-size:30px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr}
+.timer.warn{background:var(--bad)}
+.big{font-family:"Baloo Bhaijaan 2";font-size:clamp(56px,12vw,96px);line-height:1;color:var(--pink)}
+.modal{position:fixed;inset:0;background:#0007;display:grid;place-items:center;padding:16px;z-index:20}
+.modal .card{max-width:420px}
+.qn{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ochre);color:#fff;font-weight:700;margin-inline-end:6px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{padding:24px 0 40px;color:var(--muted);font-size:14px}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.match{gap:8px}.item{padding:6px 10px;font-size:15px}.item .e{font-size:22px}td.e{font-size:24px;width:40px}th,td{padding:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="#home">🏠 العلوم · الصف الثالث</a><span class="pts" id="pts"></span></div></header>
+<main id="app"></main>
+<footer><div class="wrap">مبني على كتاب العلوم للصف الثالث الأساسي — الوحدة الأولى: الحيوانات من حولنا. يُحفظ تقدّم الطالب في هذا المتصفح فقط.</div></footer>
+<script>
+{
+const L=[
+{id:1,title:"تكاثر الحيوانات والعناية بصغارها",em:"🐣",goal:"أن تعرف أن بعض الحيوانات تلد وبعضها تبيض، وأن بعضها يعتني بصغاره وبعضها لا يعتني.",
+secs:[
+{e:"🐄",h:"حيوانات تلد",p:"يخرج الصغير من بطن أمه حيًّا، وتُرضعه أمه حتى يكبر.",c:[["🐄","البقرة"],["🐐","الماعز"],["🐈","القطة"],["🦁","الأسد"],["🐪","الجمل"],["🐎","الحصان"]]},
+{e:"🥚",h:"حيوانات تبيض",p:"تضع الأم بيضًا، ثم يخرج الصغير من البيضة.",c:[["🐔","الدجاجة"],["🕊️","الحمامة"],["🐦","العصفور"],["🐟","السمكة"],["🐸","الضفدع"],["🐍","الثعبان"]]},
+{e:"🤱",h:"حيوانات تعتني بصغارها",p:"تُطعم صغارها وتدفئها وتحميها من الأعداء حتى تكبر.",c:[["🐦","العصافير"],["🦁","الأسود"],["🐕","الكلاب"],["🐈","القطط"],["🐔","الدجاجة"]]},
+{e:"🐟",h:"حيوانات تبيض ولا تعتني بصغارها",p:"تضع بيضها وتتركه، فيكبر الصغير وحده.",c:[["🐟","الأسماك"],["🐸","الضفادع"],["🐍","الثعابين"]]}],
+cycle:["بيض الضفدع في الماء","صغير له ذيل يسبح","تظهر له الأرجل","ضفدع كامل"],
+info:"عاشت الديناصورات على الأرض منذ زمن بعيد جدًّا ثم انقرضت بسبب تغيّر ظروف الحياة. كانت الضخمة منها تسير ببطء وتأكل النباتات، والصغيرة تجري بسرعة وتأكل الحيوانات الصغيرة وبيض الحيوانات الأخرى، ويغطي جسمها جلد سميك.",
+key:"بعض الحيوانات تلد مثل البقرة والماعز، وبعضها تبيض مثل الدجاجة والحمامة. وهناك حيوانات تعتني بصغارها، وأخرى تبيض ولا تعتني بصغارها مثل الأسماك والضفادع والثعابين.",
+discuss:[["ما الحيوان الذي يلد في الأشكال: الماعز، الدجاجة، البقرة؟","الماعز والبقرة تلدان، أما الدجاجة فتبيض."],["كيف تعتني القطة بصغارها؟","تُرضعها وتدفئها بجسمها وتحميها."],["اذكر حيوانات لا تعتني بصغارها.","الأسماك، الضفادع، الثعابين."]],
+acts:[
+{type:"sort",t:"صنّف الحيوانات حسب طريقة تكاثرها",bins:["تبيض 🥚","تلد 🍼"],items:[["🐈","القطة",1],["🦅","النسر",0],["🐪","الجمل",1],["🐟","السمكة",0],["🐎","الحصان",1],["🐦","العصفور",0],["🦁","الأسد",1],["🐸","الضفدع",0],["🐔","الدجاجة",0],["🐄","البقرة",1]]},
+{type:"sort",t:"هل يعتني الحيوان بصغاره؟",bins:["تعتني بصغارها","لا تعتني بصغارها"],items:[["🐈","القطة",0],["🐟","السمكة",1],["🐕","الكلب",0],["🐸","الضفدع",1],["🦁","الأسد",0],["🐍","الثعبان",1],["🐦","العصفور",0]]}],
+tasks:[["اذكر حيوانين في بيتك أو قريتك يلدان، وحيوانين يبيضان.","مثال: الماعز والبقرة يلدان، الدجاجة والحمامة تبيضان."],["ارسم في دفترك مراحل نمو الضفدع، ثم اكتب المراحل هنا بالترتيب.","بيض ← صغير له ذيل يسبح في الماء ← تظهر له الأرجل ← ضفدع كامل."],["لاحظ دجاجة مع صغارها (أو تذكّر ذلك)، واكتب كيف تعتني بهم.","تجمعهم تحت جناحيها لتدفئتهم، وتبحث لهم عن الطعام، وتحميهم من الخطر."]],
+quiz:[["أيّ هذه الحيوانات يلد؟",["الحمامة","البقرة","السمكة"],1,"البقرة تلد صغيرها وتُرضعه."],["أيّ هذه الحيوانات يبيض؟",["الدجاجة","الجمل","القطة"],0,"الدجاجة تضع البيض ويخرج منه الصغير."],["حيوان يبيض ولا يعتني بصغاره:",["العصفور","الضفدع","الكلب"],1,"الضفدع يترك بيضه في الماء."],["تعتني القطة بصغارها.",["صح","خطأ"],0,"القطة تُرضع صغارها وتحميها."],["الثعابين تلد صغارها.",["صح","خطأ"],1,"الثعابين تبيض ولا تعتني بصغارها."]]},
+{id:2,title:"طرق الدفاع عند الحيوان",em:"🦔",goal:"أن تصف كيف يدافع كل حيوان عن نفسه، وما العضو الذي يستخدمه.",
+table:[["🐏","الخروف والثور","ينطح","القرون"],["🐎","الحصان والحمار","يرفس","الأرجل"],["🦌","الغزال","يهرب بالجري السريع","الأرجل الرفيعة القوية"],["🐈","القط","يخدش ويعض","المخالب والأسنان"],["🐕","الكلب","يعض","الأسنان"],["🦔","القنفذ","يؤلم من يلمسه","الأشواك"],["🦎","الحرباء","تتخفّى بتغيير لونها","لون الجلد"],["🐝","النحلة","تلسع","الإبرة"],["🐦","الطائر","ينقر","المنقار"],["🐍","الثعبان","يلدغ","الأنياب"]],
+info:"بعض الحيوانات تؤذي الإنسان مثل الثعبان والعقرب، فابتعد عنها ولا تحاول لمسها.",
+key:"خلق الله سبحانه وتعالى للحيوانات وسائل مختلفة للدفاع عن نفسها.",
+discuss:[["كيف يدافع الخروف عن نفسه؟ وماذا يستخدم؟","ينطح بقرونه."],["كيف يحمي الغزال نفسه من أعدائه؟","يهرب بالجري السريع بأرجله الرفيعة القوية."],["ما وظيفة الأشواك عند القنفذ؟","يدافع بها عن نفسه، فتؤلم من يحاول لمسه."],["كيف تحمي الحرباء نفسها؟","تغيّر لونها ليشبه لون المكان فلا يراها عدوها."]],
+acts:[
+{type:"match",t:"صِل كل حيوان بطريقة دفاعه عن نفسه",l:[["🫏","الحمار"],["🐐","الماعز"],["🐦","الطائر"],["🦁","الأسد"],["🐝","النحلة"],["🐈","القط"]],r:["يرفس","ينطح","ينقر","يعض","يلسع","يخدش"]},
+{type:"fill",t:"اختر الكلمة المناسبة لملء الفراغ",s:[["يستخدم الكلب ","أسنانه"," للدفاع عن نفسه."],["والحمار يستخدم ","أرجله"," للدفاع عن نفسه."],["كما أن النحلة ","تلسع"," كل من يحاول إيذاءها."],["أما الثور فإنه ","ينطح"," من يهاجمه."],["أما القط فيستخدم ","مخالبه"," دفاعًا عن نفسه."],["بعض الحيوانات ","تؤذي"," الإنسان مثل الثعبان."]]}],
+tasks:[["شاهد قطة أو كلبًا (أو تذكّر)، واكتب كيف يدافع عن نفسه عندما يخاف.","القط: ينفش شعره ويكشّر عن أسنانه ويخدش بمخالبه. الكلب: ينبح ويعض بأسنانه."],["اختر حيوانًا لم يُذكر في الدرس، واكتب كيف يدافع عن نفسه.","مثال: السلحفاة تُدخل رأسها وأرجلها داخل درعها الصلب."]],
+quiz:[["يدافع الحصان عن نفسه بـ:",["النطح","الرفس","اللسع"],1,"الحصان يرفس بأرجله."],["يهرب الغزال من أعدائه بـ:",["الجري السريع","تغيير لونه","الأشواك"],0,"أرجله رفيعة قوية تساعده على الجري."],["القنفذ يدافع عن نفسه بـ:",["القرون","الأشواك","المنقار"],1,"الأشواك تغطي جسمه."],["الحرباء تحمي نفسها بتغيير لونها.",["صح","خطأ"],0,"تتلوّن بلون المكان فتختفي عن أعدائها."],["النحلة تنطح من يهاجمها.",["صح","خطأ"],1,"النحلة تلسع، أما الخروف والثور فينطحان."]]},
+{id:3,title:"شكل الحيوان يناسب مكان معيشته",em:"🐪",goal:"أن تلاحظ أن أعضاء جسم الحيوان تناسب المكان الذي يعيش فيه.",
+table:[["🐟","السمكة","الماء","زعانف وجسم انسيابي تساعدها على السباحة"],["🐪","الجمل","الصحراء","خُفّ عريض يساعده على السير فوق الرمال"],["🦅","الطائر","الهواء والأشجار","أجنحة وريش تساعده على الطيران"],["🐍","الثعبان","الأرض والشقوق","جسم طويل بلا أرجل يزحف به ويدخل الشقوق"],["🐐","الماعز","الجبال","قدم صغيرة مشقوقة تساعده على تسلّق الصخور"],["🐎","الحصان","السهول","حوافر قوية تساعده على الجري"]],
+info:"الماعز يتسلّق الجبال بسهولة أكثر من الحصان، لأن قدمه صغيرة مشقوقة تثبت على الصخور.",
+key:"شكل الحيوان يناسب مكان معيشته؛ فخفّ الجمل العريض يمكّنه من السير على الرمال، وأجنحة الطيور وريشها تمكّنها من الطيران، وزعانف الأسماك تمكّنها من السباحة في الماء.",
+discuss:[["ما الذي يساعد السمكة على السباحة في الماء؟","الزعانف وشكل جسمها الانسيابي."],["أين يعيش الجمل؟ وما الذي يساعده على السير فوق الرمال؟","يعيش في الصحراء، ويساعده خفّه العريض."],["ما الفرق بين جسم الطائر وجسم الثعبان؟","للطائر أجنحة وريش يطير بهما، والثعبان جسمه طويل بلا أرجل يزحف به."],["أيهما يتسلق الجبال بسهولة أكثر: الماعز أم الحصان؟","الماعز."]],
+acts:[
+{type:"match",t:"صِل كل حيوان بالعضو الخاص به",l:[["🐪","الجمل"],["🐐","الماعز"],["🐦","الطائر"],["🐟","السمكة"]],r:["خُفّ عريض","قدم مشقوقة","جناح وريش","زعانف"]},
+{type:"sort",t:"أين يعيش كل حيوان؟",bins:["الماء 💧","الصحراء 🏜️","الشقوق 🪨","الجبال ⛰️"],items:[["🐟","السمكة",0],["🐪","الجمل",1],["🐍","الثعبان",2],["🐐","الماعز",3],["🐬","الدلفين",0],["🦂","العقرب",2]]}],
+tasks:[["لماذا لا تستطيع السمكة العيش على اليابسة؟ اكتب بكلماتك.","لأن جسمها مناسب للماء: لها زعانف للسباحة وليس لها أرجل للمشي."],["تخيّل حيوانًا يعيش في الثلج، وصِف شكله الذي يناسب مكان معيشته.","مثال: فرو كثيف يدفئه، وأقدام عريضة لا تغوص في الثلج."]],
+quiz:[["يساعد السمكةَ على السباحة:",["الزعانف","الريش","الحوافر"],0,"الزعانف تحرّك السمكة في الماء."],["الجمل يعيش في:",["الماء","الصحراء","الشقوق"],1,"وخفّه العريض يناسب الرمال."],["يعتمد الطائر في الطيران على:",["الأجنحة والريش","الزعانف","الأشواك"],0,"الأجنحة والريش تحمله في الهواء."],["الحصان يتسلّق الجبال أسهل من الماعز.",["صح","خطأ"],1,"الماعز أسهل لأن قدمه صغيرة مشقوقة."],["حيوان يعيش في الشقوق:",["الجمل","الثعبان","الحصان"],1,"جسمه الطويل يدخل الشقوق بسهولة."]]}
+];
+const EXAM=[
+["أيّ الحيوانات التالية يلد؟",["الدجاجة","البقرة","الحمامة","السمكة"],1],
+["أيّ الحيوانات التالية يبيض؟",["القطة","الحصان","الحمامة","الجمل"],2],
+["حيوان يبيض ولا يعتني بصغاره:",["العصفور","الضفدع","الدجاجة","القطة"],1],
+["حيوان يعتني بصغاره:",["السمكة","الثعبان","الأسد","الضفدع"],2],
+["يخرج صغير الدجاجة من:",["بطن أمه","البيضة","الماء","العش"],1],
+["يدافع الحصان عن نفسه بـ:",["النطح بقرونه","الرفس بأرجله","اللسع","تغيير لونه"],1],
+["يدافع الثور عن نفسه بـ:",["النطح","الرفس","النقر","الأشواك"],0],
+["يحمي الغزال نفسه من أعدائه بـ:",["الأشواك","الجري السريع","اللسع","تغيير لونه"],1],
+["وظيفة الأشواك عند القنفذ:",["الطيران","السباحة","الدفاع عن نفسه","حفظ الطعام"],2],
+["تحمي الحرباء نفسها بـ:",["النطح","تغيير لونها","الجري السريع","العض"],1],
+["يستخدم القط للدفاع عن نفسه:",["قرونه","مخالبه وأسنانه","أشواكه","زعانفه"],1],
+["حيوان يلدغ ويؤذي الإنسان:",["الثعبان","الحمامة","الماعز","الغزال"],0],
+["حيوان يلسع من يحاول إيذاءه:",["النحلة","الحصان","الجمل","السمكة"],0],
+["يساعد السمكة على السباحة في الماء:",["الريش","الحوافر","الزعانف","الخفّ"],2],
+["يساعد الجمل على السير فوق رمال الصحراء:",["خفّه العريض","أجنحته","زعانفه","قرونه"],0],
+["يعتمد الطائر في الطيران على:",["الحوافر","الأجنحة والريش","الأشواك","الزعانف"],1],
+["حيوان يعيش في الشقوق:",["الجمل","الحصان","الثعبان","الماعز"],2],
+["أيهما يتسلّق الجبال بسهولة أكثر؟",["الحصان","الماعز","الجمل","البقرة"],1],
+["جميع الحيوانات تعتني بصغارها.",["صح","خطأ"],1],
+["شكل الحيوان يناسب مكان معيشته.",["صح","خطأ"],0]];
+const DUR=30*60*1000;
+let S={};try{S=JSON.parse(localStorage.getItem("u1app")||"{}")}catch(e){}
+S.done=S.done||{};S.quiz=S.quiz||{};S.tasks=S.tasks||{};S.ex=S.ex||{};
+const save=()=>{try{localStorage.setItem("u1app",JSON.stringify(S))}catch(e){}};
+const app=document.getElementById("app");
+let tab=0,sel=null,tick=null,mem={};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function prog(l){const tot=l.acts.length+l.tasks.length+1;let d=l.acts.filter((a,i)=>S.done[l.id+"-"+i]).length+l.tasks.filter((t,i)=>S.tasks[l.id+"-"+i]&&S.tasks[l.id+"-"+i].d).length+(S.quiz[l.id]!=null?1:0);return Math.round(d/tot*100)}
+function points(){let p=Object.keys(S.done).length*10+Object.values(S.tasks).filter(t=>t.d).length*10;for(const k in S.quiz)p+=S.quiz[k]*5;if(S.ex.best!=null)p+=S.ex.best;document.getElementById("pts").textContent="⭐ "+p+" نقطة"}
+function overall(){return Math.round(L.reduce((s,l)=>s+prog(l),0)/L.length)}
+const scene=`<svg class="scene" viewBox="0 0 600 300" role="img" aria-label="حيوانات في الطبيعة"><defs><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98b3a"/><stop offset="1" stop-color="#9a6326"/></linearGradient><linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a94f"/><stop offset="1" stop-color="#c4822f"/></linearGradient></defs><circle cx="470" cy="80" r="52" fill="#fff3c4" opacity=".9"/><circle cx="470" cy="80" r="38" fill="#ffd25a"/><path d="M0 190 Q120 120 250 170 T600 150 V300 H0Z" fill="url(#h1)"/><path d="M0 230 Q160 180 330 220 T600 210 V300 H0Z" fill="url(#h2)"/><g fill="#5b3a1a"><rect x="118" y="130" width="8" height="70" rx="3"/><path d="M70 135 Q122 100 175 135 Q122 120 70 135Z"/></g><ellipse cx="122" cy="128" rx="60" ry="16" fill="#6c8a3a"/><g font-size="46" text-anchor="middle"><text x="200" y="252">🐪</text><text x="300" y="268">🐄</text><text x="390" y="250">🐐</text><text x="500" y="262">🐔</text><text x="95" y="270">🦔</text></g><g font-size="30"><text x="330" y="70">🐦</text><text x="250" y="105">🕊️</text></g></svg>`;
+function home(){const ov=overall();
+app.innerHTML=`<section class="hero"><div class="wrap"><div style="padding-bottom:28px"><span class="tag">الوحدة الأولى</span><h1>الحيوانات من حولنا</h1><p>﴿وَالْخَيْلَ وَالْبِغَالَ وَالْحَمِيرَ لِتَرْكَبُوهَا وَزِينَةً وَيَخْلُقُ مَا لَا تَعْلَمُونَ﴾ [النحل: ٨]</p><div class="small" style="color:inherit;font-weight:700;margin-bottom:6px">تقدّمك في الوحدة: ${ov}٪</div><div class="bar"><i style="width:${ov}%"></i></div></div>${scene}</div></section>
+<section class="band"><div class="wrap"><h2>دروس الوحدة</h2><div class="grid">${L.map(l=>{const p=prog(l);return `<a class="card lcard" href="#lesson-${l.id}"><span class="lnum">${l.id} ${l.em}</span><h3>${l.title}</h3><span class="small">${l.acts.length} أنشطة · ${l.tasks.length} مهام · اختبار قصير</span><div class="bar"><i style="width:${p}%"></i></div><span class="small">${p===100?'<span class="done-badge">مكتمل ✓</span>':p+"٪ مكتمل"}</span></a>`}).join("")}
+<a class="card lcard examcard" href="#exam"><span class="lnum" style="color:#ffd25a">⏱️</span><h3>الاختبار النهائي للوحدة</h3><span class="small">٢٠ سؤالًا · مدته ٣٠ دقيقة تبدأ من لحظة البدء</span><span class="small">${S.ex.start&&Date.now()-S.ex.start<DUR?"اختبار جارٍ — اضغط للمتابعة":S.ex.best!=null?"أفضل درجة: "+S.ex.best+" / ١٠٠":"لم تختبر بعد"}</span></a></div>
+<h2 style="margin-top:32px">أهداف الوحدة</h2><div class="card"><ol style="margin:0;padding-inline-start:22px"><li>يصنّف الحيوانات حسب طريقة تكاثرها.</li><li>يصف طرق الدفاع عند الحيوانات.</li><li>يلاحظ العلاقة بين شكل الحيوان ومكان معيشته.</li><li>يتعرّف طرق عناية بعض الحيوانات بصغارها.</li><li>يتعرّف حيوانات لا تعتني بصغارها.</li></ol></div></div></section>`}
+function lesson(l){const tabs=["📖 الدرس","🧩 الأنشطة","✏️ المهام","✅ اختبار قصير"];
+app.innerHTML=`<section class="lhead"><div class="wrap"><span class="tag">الدرس ${l.id}</span><h1 style="font-size:clamp(28px,5vw,42px)">${l.title} ${l.em}</h1><p class="small" style="margin:0">هدف الدرس: ${l.goal}</p><div class="row" style="margin-top:10px"><div class="bar" style="flex:1;background:var(--card);border-color:var(--line)"><i style="width:${prog(l)}%"></i></div><span class="small">${prog(l)}٪</span></div><div class="tabs" role="tablist">${tabs.map((t,i)=>`<button role="tab" data-tab="${i}" aria-selected="${i===tab}">${t}</button>`).join("")}</div></div></section><section class="band"><div class="wrap" id="body"></div></section>`;
+const b=document.getElementById("body");
+if(tab===0)b.innerHTML=content(l);
+if(tab===1)b.innerHTML=l.acts.map((a,i)=>act(l,i)).join("");
+if(tab===2)b.innerHTML=tasks(l);
+if(tab===3)b.innerHTML=quiz(l);
+const nx=l.id<3?`<a class="btn alt" href="#lesson-${l.id+1}">الدرس التالي ←</a>`:`<a class="btn alt" href="#exam">الاختبار النهائي ←</a>`;
+b.insertAdjacentHTML("beforeend",`<div class="row" style="margin-top:24px">${tab<3?`<button class="btn" data-tab="${tab+1}">التالي: ${tabs[tab+1]}</button>`:nx}<a class="btn ghost" href="#home">كل الدروس</a></div>`)}
+function content(l){let h="";
+if(l.secs)h+=`<div class="grid">${l.secs.map(s=>`<div class="card sec"><span class="em">${s.e}</span><h3>${s.h}</h3><p style="margin:0">${s.p}</p><div class="chips">${s.c.map(c=>`<span class="chip"><b>${c[0]}</b>${c[1]}</span>`).join("")}</div></div>`).join("")}</div>`;
+if(l.cycle)h+=`<div class="info" style="margin:16px 0"><h3>🐸 مراحل نمو الضفدع</h3><div class="cycle">${l.cycle.map(c=>`<span>${c}</span>`).join("<b>←</b>")}</div></div>`;
+if(l.table){const hd=l.id===2?["","الحيوان","كيف يدافع؟","ماذا يستخدم؟"]:["","الحيوان","أين يعيش؟","ما الذي يناسب مكانه؟"];h+=`<table class="stack"><thead><tr>${hd.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${l.table.map(r=>`<tr><td class="e">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table>`}
+h+=`<div class="info" style="margin:16px 0">💡 ${l.info}</div><div class="key">🌟 تذكّر: ${l.key}</div><h2 style="margin-top:28px">ناقش وأجب</h2><p class="small">فكّر في الإجابة أولًا، ثم اضغط على السؤال لترى الإجابة.</p>${l.discuss.map(d=>`<details><summary>${d[0]}</summary><p style="margin:6px 0 0">${d[1]}</p></details>`).join("")}`;return h}
+function act(l,i){const k=l.id+"-"+i,a=l.acts[i],dn=S.done[k];mem[k]=mem[k]||{};const m=mem[k];let h=`<div class="card act" id="a${k}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">نشاط ${i+1}: ${a.t}</h3>${dn?'<span class="done-badge">أنجزته ✓</span>':""}</div>`;
+if(a.type==="sort"){m.p=m.p||{};h+=`<p class="small">اضغط على الحيوان، ثم اضغط على الصندوق المناسب له.</p><div class="pool">${a.items.map((it,j)=>m.p[j]!=null?"":`<button class="item ${sel&&sel.k===k&&sel.i===j?"sel":""}" data-k="${k}" data-i="${j}"><span class="e">${it[0]}</span>${it[1]}</button>`).join("")||'<span class="small">أحسنت! صنّفت جميع الحيوانات 🎉</span>'}</div><div class="bins">${a.bins.map((b,j)=>`<button class="bin" data-k="${k}" data-b="${j}"><h4>${b}</h4><div class="in">${a.items.map((it,x)=>m.p[x]===j?`<span>${it[0]} ${it[1]}</span>`:"").join("")}</div></button>`).join("")}</div>`}
+if(a.type==="match"){m.p=m.p||{};const order=m.o||(m.o=shuf(a.r.map((_,j)=>j)));const used=Object.values(m.p);h+=`<p class="small">اضغط على الحيوان في العمود الأول، ثم على ما يناسبه في العمود الثاني.</p><div class="match"><div class="col">${a.l.map((it,j)=>`<button class="item ${m.p[j]!=null?"ok":sel&&sel.k===k&&sel.i===j?"sel":""}" data-k="${k}" data-i="${j}" ${m.p[j]!=null?"disabled":""}><span class="e">${it[0]}</span>${it[1]}${m.p[j]!=null?" ← "+a.r[j]:""}</button>`).join("")}</div><div class="col">${order.map(j=>`<button class="item ${used.includes(j)?"ok":""}" data-k="${k}" data-r="${j}" ${used.includes(j)?"disabled":""}>${a.r[j]}</button>`).join("")}</div></div>`}
+if(a.type==="fill"){const bank=m.bank||(m.bank=shuf(a.s.map(s=>s[1])));m.v=m.v||{};h+=`<p class="small">الكلمات: ${bank.join(" ، ")}</p><div class="fill">${a.s.map((s,j)=>`<p>${s[0]}<select data-k="${k}" data-f="${j}" class="${m.c?(m.v[j]===s[1]?"ok":"bad"):""}" aria-label="الفراغ ${j+1}"><option value="">اختر…</option>${bank.map(w=>`<option ${m.v[j]===w?"selected":""}>${w}</option>`).join("")}</select>${s[2]}</p>`).join("")}</div><button class="btn" data-check="${k}">تحقّق من إجاباتي</button>`}
+h+=`<div class="msg ${m.ok?"ok":m.bad?"bad":""}" aria-live="polite">${m.msg||""}</div></div>`;return h}
+function tasks(l){return `<p class="small">اكتب إجابتك في المربع، ثم اضغط «أنهيت المهمة» لترى إجابة نموذجية تقارن بها إجابتك.</p>`+l.tasks.map((t,i)=>{const k=l.id+"-"+i,s=S.tasks[k]||{};return `<div class="card act"><div class="row" style="justify-content:space-between"><h3 style="margin:0">مهمة ${i+1}</h3>${s.d?'<span class="done-badge">منجزة ✓</span>':""}</div><p>${t[0]}</p><label class="small" for="t${k}">إجابتي:</label><textarea id="t${k}" data-t="${k}" placeholder="اكتب هنا…">${esc(s.v||"")}</textarea><div class="row" style="margin-top:10px"><button class="btn" data-td="${k}">${s.d?"تحديث الإجابة":"أنهيت المهمة"}</button></div>${s.d?`<div class="info" style="margin-top:12px"><b>إجابة نموذجية:</b> ${t[1]}</div>`:""}</div>`}).join("")}
+function quiz(l){mem["q"+l.id]=mem["q"+l.id]||{};const m=mem["q"+l.id];const n=Object.keys(m).length,sc=l.quiz.filter((q,i)=>m[i]===q[2]).length;
+return `<p class="small">اختر الإجابة الصحيحة، وستعرف النتيجة فورًا.</p>`+l.quiz.map((q,i)=>`<div class="card q"><b><span class="qn">${i+1}</span>${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button class="opt ${m[i]!=null?(j===q[2]?"right":m[i]===j?"wrong":""):""}" data-qz="${l.id}" data-q="${i}" data-o="${j}" ${m[i]!=null?"disabled":""}>${o}</button>`).join("")}</div>${m[i]!=null?`<div class="why">${m[i]===q[2]?"✔️ أحسنت! ":"✖️ الإجابة الصحيحة: "+q[1][q[2]]+". "}${q[3]}</div>`:""}</div>`).join("")+(n===l.quiz.length?`<div class="key">نتيجتك: ${sc} من ${l.quiz.length} ${sc===l.quiz.length?"🏆 ممتاز!":sc>=3?"👍 جيد جدًّا":"💪 راجع الدرس وحاول مرة أخرى"}</div><button class="btn ghost" style="margin-top:10px" data-retry="${l.id}">أعد الاختبار القصير</button>`:"")}
+function exam(){clearInterval(tick);const running=S.ex.start&&Date.now()-S.ex.start<DUR;
+if(S.ex.start&&!running){finish(true);return}
+if(!running){const r=S.ex.last;app.innerHTML=`<section class="lhead"><div class="wrap"><span class="tag">تقويم الوحدة</span><h1 style="font-size:clamp(28px,5vw,42px)">الاختبار النهائي — الوحدة الأولى</h1></div></section><section class="band"><div class="wrap">${r?review(r):""}<div class="card"><h3>تعليمات الاختبار</h3><ul style="margin:0;padding-inline-start:22px"><li>عدد الأسئلة: ٢٠ سؤالًا، لكل سؤال ٥ درجات (المجموع ١٠٠).</li><li>مدة الاختبار <b>٣٠ دقيقة</b> تبدأ لحظة الضغط على «ابدأ الاختبار».</li><li>يستمر العدّاد حتى لو أغلقت الصفحة، وعند انتهاء الوقت يُسلَّم الاختبار تلقائيًا.</li><li>لا تظهر الإجابات الصحيحة إلا بعد التسليم.</li></ul>${S.ex.best!=null?`<p>أفضل درجة حصلت عليها: <b>${S.ex.best} / ١٠٠</b></p>`:""}<button class="btn" id="startEx" style="margin-top:8px">${r?"أعد الاختبار":"ابدأ الاختبار"} ⏱️</button></div></div></section>`;return}
+const o=S.ex.order,a=S.ex.ans;
+app.innerHTML=`<div class="timer" id="tbar"><div class="wrap"><span>⏱️ الوقت المتبقي</span><span class="clock" id="clock">30:00</span><span class="small" style="color:inherit" id="cnt"></span></div></div><section class="band"><div class="wrap">${o.map((qi,n)=>{const q=EXAM[qi];return `<div class="card q"><b><span class="qn">${n+1}</span>${q[0]}</b><div class="opts">${q[1].map((op,j)=>`<button class="opt ${a[qi]===j?"pick":""}" data-ex="${qi}" data-o="${j}">${op}</button>`).join("")}</div></div>`}).join("")}<button class="btn" id="submitEx">سلّم الاختبار</button></div></section>`;
+upd();tick=setInterval(upd,1000)}
+function upd(){const left=DUR-(Date.now()-S.ex.start);if(left<=0){finish(true);return}const s=Math.ceil(left/1000),c=document.getElementById("clock");if(!c)return;c.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");document.getElementById("tbar").classList.toggle("warn",s<=300);document.getElementById("cnt").textContent="أجبت عن "+Object.keys(S.ex.ans).length+" من 20"}
+function finish(auto){clearInterval(tick);const a=S.ex.ans||{};let sc=0;EXAM.forEach((q,i)=>{if(a[i]===q[2])sc+=5});S.ex.last={sc,a,order:S.ex.order,auto,date:Date.now(),used:Math.min(DUR,Date.now()-S.ex.start)};S.ex.best=Math.max(S.ex.best||0,sc);delete S.ex.start;delete S.ex.ans;save();points();exam();window.scrollTo(0,0)}
+function review(r){const mins=Math.round(r.used/60000);return `<div class="card" style="text-align:center;margin-bottom:16px"><div class="small">${r.auto?"انتهى الوقت وسُلّم الاختبار تلقائيًا":"تم تسليم الاختبار"} · الوقت المستخدم: ${mins} دقيقة</div><div class="big">${r.sc}</div><div>من ١٠٠ — ${r.sc>=90?"🏆 ممتاز":r.sc>=75?"🌟 جيد جدًّا":r.sc>=50?"👍 جيد":"💪 تحتاج إلى مراجعة الدروس"}</div></div><details><summary>مراجعة إجاباتي</summary>${r.order.map((qi,n)=>{const q=EXAM[qi],u=r.a[qi];return `<div class="q" style="margin-top:12px"><b><span class="qn">${n+1}</span>${q[0]}</b><div class="opts">${q[1].map((op,j)=>`<div class="opt ${j===q[2]?"right":u===j?"wrong":""}">${op}${u===j?" (إجابتك)":""}</div>`).join("")}</div>${u==null?'<div class="why">لم تُجب عن هذا السؤال.</div>':""}</div>`}).join("")}</details>`}
+function modal(html){const d=document.createElement("div");d.className="modal";d.innerHTML=`<div class="card">${html}</div>`;document.body.appendChild(d);return d}
+function route(){clearInterval(tick);sel=null;const h=location.hash.slice(1)||"home";const m=h.match(/^lesson-(\d)$/);
+if(m&&L[m[1]-1]){if(route.last!==h)tab=0;lesson(L[m[1]-1])}else if(h==="exam")exam();else home();
+if(route.last!==h)window.scrollTo(0,0);route.last=h;points()}
+function rerender(k){const [lid,i]=k.split("-").map(Number);const el=document.getElementById("a"+k);el.outerHTML=act(L[lid-1],i)}
+function complete(k,txt){const m=mem[k];m.ok=1;m.bad=0;m.msg=txt;if(!S.done[k]){S.done[k]=true;save();points()}}
+app.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+if(d.tab!=null){tab=+d.tab;lesson(L[+location.hash.match(/\d/)[0]-1]);window.scrollTo(0,0);return}
+if(d.k&&d.i!=null){sel={k:d.k,i:+d.i};mem[d.k].msg="";rerender(d.k);return}
+if(d.k&&(d.b!=null||d.r!=null)){const k=d.k,m=mem[k],[lid,ai]=k.split("-").map(Number),a=L[lid-1].acts[ai];
+if(!sel||sel.k!==k){m.msg="اختر حيوانًا أولًا 👆";m.bad=1;m.ok=0;rerender(k);return}
+const right=a.type==="sort"?a.items[sel.i][2]===+d.b:sel.i===+d.r;
+if(right){m.p[sel.i]=a.type==="sort"?+d.b:+d.r;m.msg="إجابة صحيحة 👏";m.ok=1;m.bad=0;sel=null;
+const total=a.type==="sort"?a.items.length:a.l.length;if(Object.keys(m.p).length===total)complete(k,"رائع! أنهيت النشاط بنجاح 🎉 (+10 نقاط)");rerender(k)}
+else{m.msg="ليست في مكانها الصحيح، حاول مرة أخرى";m.bad=1;m.ok=0;rerender(k);const el=document.querySelector(`#a${k} [data-${a.type==="sort"?"b":"r"}="${a.type==="sort"?d.b:d.r}"]`);el&&el.classList.add("shake")}return}
+if(d.check){const k=d.check,m=mem[k],[lid,ai]=k.split("-").map(Number),a=L[lid-1].acts[ai];m.c=1;const n=a.s.filter((s,j)=>m.v[j]===s[1]).length;
+if(n===a.s.length)complete(k,"كل الإجابات صحيحة 🎉 (+10 نقاط)");else{m.msg=`صحيح ${n} من ${a.s.length}. صحّح الفراغات الحمراء ثم تحقّق مرة أخرى.`;m.bad=1;m.ok=0}rerender(k);return}
+if(d.td){const v=document.querySelector(`[data-t="${d.td}"]`).value.trim();if(!v){t.textContent="اكتب إجابتك أولًا ✏️";return}S.tasks[d.td]={v,d:1};save();points();lesson(L[+d.td[0]-1]);return}
+if(d.qz){const id=+d.qz,m=mem["q"+id];m[+d.q]=+d.o;const l=L[id-1];if(Object.keys(m).length===l.quiz.length){const sc=l.quiz.filter((q,i)=>m[i]===q[2]).length;S.quiz[id]=Math.max(S.quiz[id]||0,sc);save();points()}const y=window.scrollY;lesson(l);window.scrollTo(0,y);return}
+if(d.retry){mem["q"+d.retry]={};lesson(L[d.retry-1]);return}
+if(t.id==="startEx"){const md=modal(`<h3>هل أنت مستعد؟</h3><p>سيبدأ العدّاد الآن ومدته ٣٠ دقيقة، ولا يمكن إيقافه.</p><div class="row"><button class="btn" id="go">نعم، ابدأ</button><button class="btn ghost" id="no">ليس الآن</button></div>`);md.querySelector("#no").onclick=()=>md.remove();md.querySelector("#go").onclick=()=>{md.remove();S.ex.start=Date.now();S.ex.ans={};S.ex.order=shuf(EXAM.map((_,i)=>i));save();exam();window.scrollTo(0,0)};return}
+if(d.ex!=null){S.ex.ans[+d.ex]=+d.o;save();t.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.toggle("pick",b===t));upd();return}
+if(t.id==="submitEx"){const left=20-Object.keys(S.ex.ans).length;const md=modal(`<h3>تسليم الاختبار</h3><p>${left?`لم تُجب عن ${left} سؤال${left>2?"ًا":""}. `:"أجبت عن جميع الأسئلة. "}هل تريد التسليم الآن؟</p><div class="row"><button class="btn" id="go">سلّم</button><button class="btn ghost" id="no">أكمل الحل</button></div>`);md.querySelector("#no").onclick=()=>md.remove();md.querySelector("#go").onclick=()=>{md.remove();finish(false)}}});
+app.addEventListener("change",e=>{const s=e.target;if(s.dataset.f!=null){const m=mem[s.dataset.k];m.v[+s.dataset.f]=s.value;s.className=""}});
+window.addEventListener("hashchange",route);route();
+}
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 // العلوم - الصف الثالث: يعمل بدون إنترنت
-const CACHE = "science3-v7";
-const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
+const CACHE = "science3-v13";
+const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./amiri-quran.woff2"];
 
 self.addEventListener("install", e => {
   // نحفظ كل ملف على حدة، حتى لا يفشل الحفظ كله إذا نقص ملف واحد

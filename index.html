@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تطبيقي التعليمي - الصف الثالث</title>
+<title>الصف الثالث - تطبيق تعليمي</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2f2b6b">
 <link rel="icon" href="icon-192.png">
@@ -276,6 +276,12 @@ a.lcard:active{transform:translateY(3px);box-shadow:0 3px 0 color-mix(in srgb,va
 @media(max-width:600px){.subj{min-height:180px}.hero::after{font-size:30px}.lnum{min-width:54px;height:54px;font-size:28px}}
 @media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}}
 @font-face{font-family:"AmiriQ";src:url(amiri-quran.woff2) format("woff2");font-display:swap}
+.say{display:inline-flex;align-items:center;gap:4px;font:inherit;font-weight:700;direction:ltr;unicode-bidi:isolate;background:light-dark(#eaf6ff,#16305a);color:light-dark(#0b4f8a,#bfe2ff);border:2px solid #7cc4f5;border-radius:999px;padding:1px 10px;margin:1px 2px;cursor:pointer;line-height:1.6}
+.say:active{transform:scale(.96)}
+.item,.opt,.fill p,.iqt,.slot,.why{unicode-bidi:plaintext}
+.grid>.subj.eng{--c:#e8336d}
+.hero.eng{background:linear-gradient(180deg,light-dark(#ffe1ec,#3a1428),light-dark(#ffc2d6,#2a0f1e))}
+.actor.txt.pill span{display:inline-block;white-space:normal;max-width:84cqw;direction:ltr;unicode-bidi:isolate;font:800 5.2cqw/1.25 "Baloo Bhaijaan 2",sans-serif;color:#1e2a5a;background:#fffffff0;border:.5cqw solid #ffd25a;border-radius:3cqw;padding:.8cqw 2.6cqw;text-shadow:none;box-shadow:0 .6cqw 1.6cqw #0003}
 .ayah .bsm{font-size:.85em;margin-bottom:6px;color:light-dark(#7a5c00,#f3d77a)}
 .vay{position:absolute;inset:18% 6% auto 6%;font-family:"AmiriQ","Amiri Quran",serif;font-size:clamp(20px,4.4cqw,40px);line-height:2;text-align:center;background:rgba(255,253,243,.94);color:#1a2a12;border:4px double #c9a227;border-radius:18px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .vay .n{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;margin:0 .2em;font-size:.6em;border:2px solid #c9a227;border-radius:50%;color:#8a6d0b;font-family:Tajawal,sans-serif;vertical-align:middle;line-height:1}
@@ -2801,13 +2807,250 @@ tasks:[["ردّد النشيد في إذاعة المدرسة.","ترديد ال
 quiz:[["يدعونا النشيد إلى:",["الصلاة","اللعب"],0,"هيا إلى الصلاة."],["عبادة الله حق على الإنسان.",TF,0,"صحيح."],["من أطاع الله:",["كانت له النجاة","خسر"],0,"وفاز بالرضوان."],["نبتغي رضا الله بالبرّ والإحسان.",TF,0,"صحيح."],["نسجد:",["في ساحة الرحمن بإحسان","بسرعة دون خشوع"],0,"فأحسنوا السجود."]]}],
 exam:[["معنى «ويل»:",["عذاب عظيم","فرح","طعام","مكان"],0],["المطففون هم:",["المنقصون في الكيل والوزن","الصادقون","المصلّون","الأبرار"],0],["النقص في الكيل والوزن:",["ظلم","عدل","فضل","لا بأس به"],0],["تُسجّل أعمال الفجّار في:",["سجّين","علّيّين","الأرائك","تسنيم"],0],["معنى «أثيم»:",["كثير الآثام","كثير الحسنات","كثير الكلام","كثير المال"],0],["معنى «ران على قلوبهم»:",["غطّى على قلوبهم","أنار قلوبهم","فرّح قلوبهم","طهّر قلوبهم"],0],["تُسجّل أعمال الأبرار في:",["علّيّين","سجّين","الأخدود","البروج"],0],["معنى «الأرائك»:",["الأسرّة","الأشجار","الأنهار","البيوت"],0],["«تسنيم»:",["عين في الجنة","نهر في الدنيا","شجرة","جبل"],0],["معنى «يتغامزون»:",["يشيرون بأعينهم","يصلّون","يقرؤون","يأكلون"],0],["عدد آيات سورة المطففين:",["٣٦","١٧","٢٢","٢٥"],0],["المسلم لا يسخر من الناس.",TF,0],["الله يحيي الأرض بعد موتها بـ:",["المطر","الريح","الحجارة","الشمس"],0],["من صفات الله تعالى:",["الخالق الرازق","العاجز","الغافل","الناسي"],0],["أسأل المعلمة:",["بأدب واستئذان","بصراخ","دون إذن","أثناء حديثها"],0],["الصلوات الرباعية:",["الظهر والعصر والعشاء","الفجر والمغرب","الفجر فقط","المغرب والعشاء"],0],["أقول في السجود:",["سبحان ربي الأعلى وبحمده","سبحان ربي العظيم وبحمده","سمع الله لمن حمده","السلام عليكم"],0],["بعد التشهد الأوسط في الصلاة الرباعية:",["أقوم وأصلي ركعتين","أسلّم","أركع","أنام"],0],["أدخل المسجد بالرجل اليمنى.",TF,0],["«اللهم افتح لي أبواب رحمتك» أقولها عند:",["دخولي المسجد","خروجي من المسجد","دخول الحمّام","النوم"],0]]}
 )})();
+(function(){
+const W=x=>`[[${x}]]`;
+const rot=(a,i)=>a[((i%a.length)+a.length)%a.length];
+const isAscii=s=>/^[\x20-\x7e]+$/.test(s);
+function mk(U){
+const C=U.conv,L=C.lines,who=C.who,WD=U.words,G=U.gram,P=U.ph;
+const say=l=>W(l[1]);
+/* ---------- 1) Conversation ---------- */
+const cv=[{set:"title",a:[[U.em,50,40,16,"pop"],[U.t,50,78,0,"pop","",2]],t:`هيا نستمع إلى محادثة الوحدة: ${W(U.t)}. استمع جيدًا ثم ردّد.`}];
+L.forEach((l,i)=>{const a=who.map((w,j)=>[w,who.length===3?[22,50,78][j]:[30,70][j],58,15,j===l[0]?"bounce":"float"]);a.push(["💬",who.length===3?[22,50,78][l[0]]:[30,70][l[0]],28,10,"pop"]);
+cv.push({set:U.set,a,t:`${say(l)} — ${l[2]}`});
+if(i===2){const o=[l[2],rot(L,i+1)[2],rot(L,i+2)[2]];cv.push({set:U.set,a:[["🤔",50,52,18,"pop"]],t:`سؤال: ما معنى ${say(l)}؟`,q:[`ما معنى «${l[1]}»؟`,o,0,`${l[1]} = ${l[2]}`]})}});
+cv.push({set:"title",a:[["⭐",50,35,12,"pop"],["Your turn!",50,70,0,"pop","",2]],t:"الآن دورك! ردّد المحادثة ومثّلها مع زميلك."});
+const ordL=L.filter((l,i)=>L.findIndex(m=>m[1]===l[1])===i);
+const mt=L.filter((l,i)=>i%2===0||L.length<=5).slice(0,4);
+const l1={title:"المحادثة – Conversation Time",em:"💬",goal:`أن تفهم المحادثة وتمثّلها مع زميلك: ${C.goal}`,video:cv,
+secs:[{e:"💬",h:"المحادثة",p:"اضغط على أي جملة 🔊 لتسمع نطقها، ثم ردّدها.",c:L.map(l=>[who[l[0]],`${say(l)} ${l[2]}`])},{e:"⭐",h:"عبارات مفيدة",p:"",c:C.phr.map(p=>["✨",`${W(p[0])} ${p[1]}`])}],
+info:C.note,key:`${W(C.key[0])} ${C.key[1]}`,
+discuss:C.phr.slice(0,3).map(p=>[`كيف تقول بالإنجليزية: «${p[1]}»؟`,p[0]]),
+acts:[{type:"order",t:"رتّب جمل المحادثة",steps:ordL.map(l=>l[1])},{type:"match",t:"صِل الجملة بمعناها",l:mt.map(l=>[who[l[0]],l[1]]),r:mt.map(l=>l[2])}],
+tasks:[["مثّل المحادثة مع زميلك، ثم اكتبها في دفترك.",L.map(l=>l[1]).join(" ")],C.task],
+quiz:[0,1,2,3].map(k=>{const l=rot(L,k*2>=L.length?k:k*2);return [`ما معنى «${l[1]}»؟`,[l[2],rot(L,L.indexOf(l)+1)[2],rot(L,L.indexOf(l)+2)[2]],0,`${l[1]} = ${l[2]}`]}).concat([[`«${C.phr[0][0]}» معناها: ${C.phr[0][1]}`,TF,0,"صحيح."]])};
+/* ---------- 2) Word Time ---------- */
+const wv=[{set:"title",a:[["🔤",50,40,16,"pop"],["Word Time",50,78,0,"pop","",2]],t:`هيا نتعلم ${WD.length} كلمات جديدة. استمع إلى كل كلمة وردّدها.`}];
+WD.forEach((w,i)=>{wv.push({set:U.set,a:[[w[0],50,46,24,"pop",w[1]]],t:`${W(w[1])} — ${w[2]}. ${W(w[1])}`});
+if(i===3){const o=[w[0],WD[0][0],WD[1][0]];wv.push({set:U.set,a:[["🤔",50,52,18,"pop"]],t:`سؤال: أيّ صورة تدل على ${W(w[1])}؟`,q:[`أيّ صورة تدل على «${w[1]}»؟`,o,0,`${w[1]} = ${w[2]}`]})}});
+wv.push({set:"title",a:[["⭐",50,35,12,"pop"],["Great job!",50,70,0,"pop","",2]],t:"أحسنت! اكتب الكلمات في دفترك وردّدها كل يوم."});
+const h1=WD.slice(0,4),h2=WD.slice(4,8);
+const l2={title:"الكلمات – Word Time",em:"🔤",goal:`أن تنطق ${WD.length} كلمات جديدة عن ${U.topic} وتكتبها وتعرف معانيها.`,video:wv,
+secs:[{e:"🔤",h:"كلمات الوحدة",p:"اضغط على الكلمة 🔊 لتسمع نطقها.",c:WD.map(w=>[w[0],`${W(w[1])} ${w[2]}`])}],
+info:U.winfo||"قل الكلمة بصوت عالٍ وأشر إلى صورتها، ثم اكتبها ثلاث مرات.",key:`أنا أعرف ${WD.length} كلمات عن ${U.topic}.`,
+discuss:WD.slice(0,3).map(w=>[`كيف تقول «${w[2]}» بالإنجليزية؟`,w[1]]),
+acts:[{type:"match",t:"صِل الكلمة بمعناها (١)",l:h1.map(w=>[w[0],w[1]]),r:h1.map(w=>w[2])},{type:"match",t:"صِل الكلمة بمعناها (٢)",l:h2.map(w=>[w[0],w[1]]),r:h2.map(w=>w[2])},
+{type:"input",kb:"text",t:"اكتب الكلمة بالإنجليزية (تهجئة)",q:WD.slice(0,6).map(w=>[`${w[0]} ${w[2].split(" / ")[0]}`,w[1].split(" / ")[0]])}],
+tasks:[["اكتب كل كلمة من كلمات الوحدة ثلاث مرات في دفترك.",WD.map(w=>w[1]).join("، ")],["ارسم ثلاثة أشياء من كلمات الوحدة واكتب اسم كل منها بالإنجليزية.",WD.slice(0,3).map(w=>w[1]).join("، ")]],
+quiz:[0,2,4,6].map(i=>{const w=rot(WD,i);return [`ما معنى «${w[1]}»؟`,[w[2],rot(WD,i+1)[2],rot(WD,i+3)[2]],0,`${w[1]} = ${w[2]}`]}).concat([[`كيف نقول «${WD[7][2]}» بالإنجليزية؟`,[WD[7][1],WD[5][1],WD[2][1]],0,`${WD[7][2]} = ${WD[7][1]}`]])};
+/* ---------- 3) Practice Time ---------- */
+const gv=[{set:"title",a:[["📐",50,40,16,"pop"],[G.h,50,78,0,"pop","",2]],t:`هيا نتعلم قاعدة جديدة: ${W(G.h)}`}];
+G.pat.forEach((p,i)=>{gv.push({set:U.set,a:[[p[2],50,40,22,"pop"],[p[0],50,78,0,"pop","",2]],t:`${W(p[0])} — ${p[1]}`});
+if(i===1)gv.push({set:"board",a:[["💡",50,50,20,"pop"]],t:G.note})});
+const gq=G.quiz[0];gv.push({set:"board",a:[["🤔",50,52,18,"pop"]],t:"سؤال: اختر الإجابة الصحيحة.",q:[gq[0],gq[1],gq[2],gq[3]]});
+gv.push({set:"title",a:[["⭐",50,35,12,"pop"],["Practice!",50,70,0,"pop","",2]],t:"تدرّب على القاعدة مع زميلك بأمثلة من عندك."});
+const l3={title:"القواعد – Practice Time",em:"📐",goal:`أن تستخدم التركيب: ${G.h}`,video:gv,
+secs:[{e:"📐",h:G.h,p:"اضغط على الجملة 🔊 لتسمع نطقها.",c:G.pat.map(p=>[p[2],`${W(p[0])} ${p[1]}`])},{e:"💡",h:"القاعدة",p:G.note,c:[]}],
+info:G.info||"تدرّب على القاعدة بتغيير الكلمات: استخدم كلمات الوحدة في جمل جديدة.",key:`${W(G.pat[0][0])} ${G.pat[0][1]}`,
+discuss:G.pat.slice(0,3).map(p=>[`كيف تقول بالإنجليزية: «${p[1]}»؟`,p[0]]),
+acts:[{type:"fill",t:"اسحب الكلمة المناسبة إلى الفراغ",s:G.fill,x:G.x||[]},{type:"match",t:"صِل الجملة بمعناها",l:G.pat.slice(0,4).map(p=>[p[2],p[0]]),r:G.pat.slice(0,4).map(p=>p[1])}],
+tasks:G.tasks,quiz:G.quiz};
+/* ---------- 4) Phonics Time ---------- */
+const grp=P.g;const one=grp.length===1;
+const pv=[{set:"title",a:[["🔊",50,40,16,"pop"],["Phonics Time",50,78,0,"pop","",2]],t:"هيا نتعلم الأصوات. استمع إلى كل كلمة وردّدها."},{set:"board",a:[[P.h,50,45,0,"pop","",2]],t:P.tip}];
+grp.forEach((g,i)=>{pv.push({set:"board",a:[[g[0],50,26,0,"pop","",2],[g[1].join(" · "),50,62,0,"pop","",2]],t:`استمع وردّد: ${g[1].map(W).join("، ")}`});
+if(i===0){const oth=one?P.x.map(x=>x[0]):grp[1][1];pv.push({set:"board",a:[["🤔",50,52,18,"pop"]],t:`سؤال: أيّ كلمة لها نفس صوت ${W(g[1][0])}؟`,q:[`أيّ كلمة لها نفس صوت «${g[1][0]}»؟`,[g[1][1],oth[0],oth[1]],0,`${g[1][0]} و ${g[1][1]}: ${g[0]}`]})}});
+P.sent.forEach(s=>pv.push({set:"board",a:[["📖",50,30,14,"pop"],[s,50,68,0,"pop","",2]],t:`اقرأ الجملة: ${W(s)}`}));
+const bins=one?[grp[0][0],"كلمات أخرى"]:grp.map(g=>g[0]);
+const items=[];grp.forEach((g,i)=>g[1].forEach(w=>items.push(["🔤",w,i])));if(one)P.x.forEach(x=>items.push(["🔤",x[0],1]));
+const pq=[];for(let k=0;pq.length<4;k++){const gi=k%grp.length,g=grp[gi],oth=one?P.x.map(x=>x[0]):grp.filter((_,j)=>j!==gi).flatMap(x=>x[1]);const a=rot(g[1],k),b=rot(g[1],k+1);if(a===b)continue;pq.push([`أيّ كلمة لها نفس صوت «${a}»؟`,[b,rot(oth,k),rot(oth,k+1)],0,`${a} و ${b}: ${g[0]}`]);if(k>20)break}
+const l4={title:"الأصوات – Phonics Time",em:"🔊",goal:`أن تميّز الصوت: ${P.h}، وتقرأ كلمات وجملًا فيه.`,video:pv,
+secs:grp.map(g=>({e:"🔊",h:g[0],p:"",c:g[1].map(w=>["🔤",W(w)])})).concat([{e:"📖",h:"اقرأ",p:"",c:P.sent.map(s=>["📖",W(s)])},{e:"💡",h:"تذكّر",p:P.tip,c:[]}]),
+info:P.tip,key:P.h,
+discuss:grp.map(g=>[`اذكر كلمة فيها ${g[0]}.`,g[1].slice(0,2).join("، ")]).slice(0,3),
+acts:[{type:"sort",t:"صنّف الكلمات حسب الصوت",bins,items},{type:"input",kb:"text",t:"استمع إلى المعلم أو انظر إلى الصورة واكتب الكلمة",q:(P.spell||grp.flatMap(g=>g[1].slice(0,2)).slice(0,4).map(w=>["🔤 "+w.replace(/[aeiou]/,"_"),w]))}],
+tasks:[["اقرأ كلمات الدرس بصوت عالٍ لأسرتك، ثم اكتبها في دفترك.",grp.flatMap(g=>g[1]).join("، ")],["اكتب الجملتين وارسم صورة لكل منهما.",P.sent.join(" ")]],
+quiz:pq.concat([[`${P.h}: كلمة «${grp[0][1][0]}» فيها هذا الصوت.`,TF,0,"صحيح."]])};
+/* ---------- Exam ---------- */
+const ex=[];
+for(let i=0;i<6;i++){const w=WD[i];ex.push([`ما معنى «${w[1]}»؟`,[w[2],rot(WD,i+1)[2],rot(WD,i+2)[2],rot(WD,i+5)[2]],0])}
+[6,7].forEach(i=>{const w=WD[i];ex.push([`اختر الكلمة الإنجليزية: ${w[2]}`,[w[1],rot(WD,i+1)[1],rot(WD,i+3)[1],rot(WD,i+5)[1]],0])});
+ordL.slice(0,4).forEach((l,i)=>{const j=ordL.indexOf(l);ex.push([`ما معنى «${l[1]}»؟`,[l[2],rot(ordL,j+1)[2],rot(ordL,j+2)[2]],0])});
+G.quiz.forEach(q=>ex.push([q[0],q[1],q[2]]));
+pq.slice(0,2).forEach(q=>ex.push([q[0],q[1],q[2]]));
+ex.push([`«${WD[1][1]}» معناها «${WD[4][2]}».`,TF,1]);
+return {id:U.id,name:`${U.ar} –\u200f ${U.t}`,verse:`Unit ${U.id}: ${U.t}`,
+goals:[`يمثّل محادثة عن ${C.goal}.`,`ينطق ${WD.length} كلمات جديدة عن ${U.topic} ويكتبها.`,`يستخدم التركيب: ${G.h}.`,`يميّز الصوت: ${P.h}.`],
+lessons:[l1,l2,l3,l4],exam:ex}}
+window.ENG_UNITS=window.ENG_UNITS||[];
+window.EXTRA_SUBJECTS=window.EXTRA_SUBJECTS||[];
+window.EXTRA_SUBJECTS.push({id:"eng",pre:"e",name:"اللغة الإنجليزية – English Time 3",grade:"الصف الثالث الأساسي",total:12,icon:"🔤",cls:"eng",lang:"en",get units(){return this._u||(this._u=window.ENG_UNITS.map(mk))},set units(v){this._u=v}});
+})();
+window.ENG_UNITS=(window.ENG_UNITS||[]).concat([
+{id:1,t:"At the Pet Shop",ar:"في متجر الحيوانات الأليفة",topic:"الحيوانات الأليفة",set:"market",em:"🐾",
+conv:{who:["👧","👮"],goal:"البحث عن شخص ووصف شكله",lines:[[1,"What's wrong?","ما المشكلة؟"],[0,"I can't find my dad.","لا أستطيع أن أجد أبي."],[1,"What does he look like?","كيف يبدو شكله؟"],[0,"He's tall and thin. He's wearing a green shirt.","إنه طويل ونحيف، ويرتدي قميصًا أخضر."],[1,"Is that your dad?","هل هذا أبوك؟"],[0,"Yes! There he is. Thanks.","نعم! ها هو ذا. شكرًا."]],
+phr:[["What's wrong?","ما المشكلة؟"],["What does she look like?","كيف يبدو شكلها؟"],["She's short.","إنها قصيرة."],["He's wearing a red cap.","إنه يرتدي قبعة حمراء."]],
+key:["I can't find my mom.","لا أستطيع أن أجد أمي."],note:"لوصف الشكل نستخدم: tall (طويل)، short (قصير)، thin (نحيف). ولوصف الملابس: He's wearing… (إنه يرتدي…).",
+task:["صف أحد أفراد أسرتك بالإنجليزية: طوله وملابسه.","My mom is short. She's wearing a blue dress."]},
+words:[["🐱","kitten","قطة صغيرة"],["🐶","puppy","جرو (كلب صغير)"],["🐰","rabbit","أرنب"],["🐭","mouse","فأر"],["🐟","fish","سمكة"],["🐢","turtle","سلحفاة"],["🦎","lizard","سحلية"],["🐦","bird","طائر"]],
+gram:{h:"I want / He wants",note:"نستخدم want مع I و you و we و they، ونستخدم wants مع he و she. وفي النفي نقول: don't want مع I/you/we/they، و doesn't want مع he/she.",
+pat:[["I want a fish.","أريد سمكة.","🐟"],["I don't want a rabbit.","لا أريد أرنبًا.","🐰"],["He wants a kitten.","هو يريد قطة صغيرة.","🐱"],["She doesn't want a mouse.","هي لا تريد فأرًا.","🐭"],["They want a puppy.","هم يريدون جروًا.","🐶"]],
+fill:[["I ","want"," a puppy."],["He ","wants"," a turtle."],["She ","doesn't"," want a lizard."],["We ","don't"," want a mouse."]],x:["wanting"],
+quiz:[["He ___ a fish.",["wants","want"],0,"مع he نضيف s: wants."],["I ___ want a rabbit.",["don't","doesn't"],0,"مع I نستخدم don't."],["She ___ want a bird.",["doesn't","don't"],0,"مع she نستخدم doesn't."],["They want a kitten. معناها:",["هم يريدون قطة صغيرة.","هم لا يريدون قطة صغيرة."],0,"want = يريد."],["We wants a puppy.",TF,1,"الصحيح: We want a puppy."]],
+tasks:[["اكتب جملة عن حيوان تريده وجملة عن حيوان لا تريده.","I want a kitten. I don't want a lizard."],["اسأل أحد أفراد أسرتك عن الحيوان الذي يريده، واكتب جملة عنه.","My brother wants a bird."]]},
+ph:{h:"short u / long u",tip:"لحرف u صوت قصير «أَ» كما في bug وrun، وصوت طويل «أو» كما في blue وtune.",g:[["short u",["bug","run","up","duck","cup"]],["long u",["blue","glue","tune","flute","June"]]],sent:["The duck has a cup.","June plays the flute."]}},
+
+{id:2,t:"At the Supermarket",ar:"في السوبرماركت",topic:"الطعام",set:"market",em:"🛒",
+conv:{who:["🧒","👩‍💼"],goal:"طلب المساعدة والسؤال عن مكان الأشياء",lines:[[0,"Excuse me. Can you help me?","عفوًا، هل يمكنك مساعدتي؟"],[1,"Sure.","بالتأكيد."],[0,"Where's the pasta?","أين المعكرونة؟"],[1,"It's in Aisle 5. It's next to the rice.","إنها في الممر رقم ٥، بجانب الأرز."],[0,"How about the eggs?","وماذا عن البيض؟"],[1,"I don't know. Let's look.","لا أعرف. لنبحث."],[0,"Great! Thanks.","رائع! شكرًا."]],
+phr:[["Excuse me.","عفوًا / لو سمحت."],["Can you help me?","هل يمكنك مساعدتي؟"],["It's next to the bread.","إنه بجانب الخبز."],["Let's look.","لنبحث."]],
+key:["Where's the rice?","أين الأرز؟"],note:"للسؤال عن مكان شيء نقول: Where's…? والجواب: It's in Aisle… أو It's next to… (بجانب).",
+task:["اكتب حوارًا قصيرًا تسأل فيه عن مكان الخبز في السوبرماركت.","Where's the bread? It's next to the eggs."]},
+words:[["🍖","meat","لحم"],["🍝","pasta","معكرونة"],["🐟","fish","سمك"],["🦐","shellfish","مأكولات بحرية بقشرة"],["🥣","cereal","حبوب الإفطار"],["🥢","soy sauce","صلصة الصويا"],["🥚","egg / eggs","بيضة / بيض"],["🥦","vegetable / vegetables","خضار"]],
+gram:{h:"Do you want…? / Does she want…?",note:"نسأل بـ Do مع I/you/we/they، وبـ Does مع he/she. ونجيب: Yes, I do أو No, I don't، و Yes, she does أو No, she doesn't.",
+pat:[["Do you want eggs?","هل تريد بيضًا؟","🥚"],["Yes, I do.","نعم، أريد.","👍"],["No, I don't. I want pasta.","لا. أريد معكرونة.","🍝"],["Does she want fish?","هل تريد هي سمكًا؟","🐟"],["No, she doesn't. She wants meat.","لا. هي تريد لحمًا.","🍖"]],
+fill:[["","Do"," you want cereal?"],["","Does"," he want vegetables?"],["Yes, he ","does","."],["No, I ","don't",". I want eggs."]],x:["doesn't"],
+quiz:[["___ she want shellfish?",["Does","Do"],0,"مع she نستخدم Does."],["Do you want meat? — No, I ___.",["don't","doesn't"],0,"الجواب مع I: don't."],["Does he want pasta? — Yes, he ___.",["does","do"],0,"Yes, he does."],["She wants vegetables. معناها:",["هي تريد خضارًا.","هي تأكل لحمًا."],0,"wants = تريد."],["Do he want eggs?",TF,1,"الصحيح: Does he want eggs?"]],
+tasks:[["اسأل زميلك: Do you want…? عن ثلاثة أطعمة، واكتب إجاباته.","Do you want fish? Yes, I do."],["اكتب قائمة مشتريات بالإنجليزية فيها أربعة أطعمة.","eggs, pasta, meat, vegetables"]]},
+ph:{h:"Short / Long Vowel Review",tip:"لكل حرف علة صوت قصير وصوت طويل. الصوت الطويل يشبه اسم الحرف، وكثيرًا ما تأتي معه e في آخر الكلمة ولا تُنطق.",g:[["short vowels",["cat","pig","hot","bed","cup"]],["long vowels",["cake","bike","rose","feet","cube"]]],sent:["The cat is on the bed.","I like my bike."]}},
+
+{id:3,t:"At Annie's House",ar:"في البيت – أنشطة منزلية",topic:"الأنشطة المنزلية",set:"home",em:"🏠",
+conv:{who:["👦","👧"],goal:"الاتفاق على موعد",lines:[[0,"Let's go to the park on Friday.","لنذهب إلى الحديقة يوم الجمعة."],[1,"I can't. How about Saturday?","لا أستطيع. ما رأيك في السبت؟"],[0,"Sorry, I'm busy. Is Sunday okay?","آسف، أنا مشغول. هل الأحد مناسب؟"],[1,"No. What about Monday?","لا. ما رأيك في الاثنين؟"],[0,"Sure!","بالتأكيد!"],[1,"Sounds good!","فكرة جيدة!"]],
+phr:[["Let's go to the movies.","لنذهب إلى السينما."],["I'm busy.","أنا مشغول."],["How about Friday?","ما رأيك في الجمعة؟"],["Sounds good!","فكرة جيدة!"]],
+key:["Sounds good!","فكرة جيدة!"],note:"أيام الأسبوع: Saturday السبت، Sunday الأحد، Monday الاثنين، Tuesday الثلاثاء، Wednesday الأربعاء، Thursday الخميس، Friday الجمعة.",
+task:["اكتب دعوة لصديقك للعب يوم الخميس، وردّه عليها.","Let's play on Thursday. Sounds good!"]},
+words:[["🍪","have a snack","يتناول وجبة خفيفة"],["🤸","exercise","يمارس الرياضة"],["💻","use a computer","يستخدم الحاسوب"],["📺","watch videos","يشاهد الفيديوهات"],["📚","do homework","يحل الواجب"],["🎧","listen to music","يستمع إلى الموسيقى"],["🧹","clean up","يرتّب وينظّف"],["🚗","wash the car","يغسل السيارة"]],
+gram:{h:"When do you exercise?",note:"نسأل عن الوقت بـ When. ونجيب: in the morning (في الصباح)، in the afternoon (بعد الظهر)، in the evening (في المساء)، at night (في الليل). ومع he/she نضيف s للفعل: He exercises.",
+pat:[["When do you exercise?","متى تمارس الرياضة؟","🤸"],["I exercise in the morning.","أمارس الرياضة في الصباح.","🌅"],["When does he do homework?","متى يحل هو الواجب؟","📚"],["He does homework in the afternoon.","هو يحل الواجب بعد الظهر.","🌤️"],["She watches videos in the evening.","هي تشاهد الفيديوهات في المساء.","🌆"]],
+fill:[["","When"," do you have a snack?"],["I listen to music in the ","evening","."],["He ","exercises"," at night."],["She cleans up in the ","morning","."]],x:["exercise"],
+quiz:[["___ do you wash the car?",["When","What"],0,"نسأل عن الوقت بـ When."],["He ___ in the morning.",["exercises","exercise"],0,"مع he نضيف s."],["in the evening معناها:",["في المساء","في الصباح"],0,"evening = المساء."],["When does she do homework?",["She does homework in the afternoon.","Yes, she does."],0,"السؤال بـ When جوابه وقت."],["I exercises at night.",TF,1,"الصحيح: I exercise at night."]],
+tasks:[["اكتب ثلاث جمل عن أوقات أنشطتك اليومية.","I do homework in the afternoon. I watch videos in the evening."],["اسأل أحد أفراد أسرتك: When do you…? واكتب الجواب.","My mom exercises in the morning."]]},
+ph:{h:"Consonant Review",tip:"الحرف الساكن في أول الكلمة نسمعه بوضوح. استمع إلى أول صوت في كل كلمة.",g:[["b",["bird","box","bed"]],["p",["popcorn","pig","pen"]],["k",["key","kitten","cake"]],["m",["meat","mouse","moon"]]],sent:["Ben has a pen and a box.","My mouse likes the moon."]}},
+
+{id:4,t:"Around Town",ar:"في المدينة – وسائل المواصلات",topic:"وسائل المواصلات",set:"city",em:"🚌",
+conv:{who:["👩","👨‍💼"],goal:"شراء تذكرة والسؤال عن موعد الرحلة",lines:[[1,"May I help you?","هل أستطيع مساعدتك؟"],[0,"Yes, please. One ticket to Aden.","نعم من فضلك. تذكرة واحدة إلى عدن."],[1,"One way or round trip?","ذهاب فقط أم ذهاب وعودة؟"],[0,"Round trip, please. What time does it leave?","ذهاب وعودة من فضلك. متى يغادر؟"],[1,"At 9:30. Please hurry!","في الساعة ٩:٣٠. أسرعي من فضلك!"]],
+phr:[["May I help you?","هل أستطيع مساعدتك؟"],["One way, please.","ذهاب فقط من فضلك."],["What time does it leave?","متى يغادر؟"],["Please hurry!","أسرع من فضلك!"]],
+key:["One ticket, please.","تذكرة واحدة من فضلك."],note:"one way = ذهاب فقط، round trip = ذهاب وعودة. ونسأل عن الموعد: What time does it leave?",
+task:["اكتب حوارًا تشتري فيه تذكرة إلى صنعاء.","One ticket to Sanaa, please. One way or round trip? One way, please."]},
+words:[["🚌","bus","حافلة"],["🚇","subway","قطار الأنفاق"],["✈️","airplane","طائرة"],["🚆","train","قطار"],["🚗","car","سيارة"],["🚕","taxi","سيارة أجرة"],["⛴️","ferry","عبّارة"],["🚲","bicycle","درّاجة"]],
+gram:{h:"How do they go to school?",note:"نسأل عن وسيلة المواصلات بـ How. ونجيب بـ by + الوسيلة: by bus، by car. ومع he/she نقول: goes و does.",
+pat:[["How do they go to school?","كيف يذهبون إلى المدرسة؟","🏫"],["They go to school by bus.","يذهبون إلى المدرسة بالحافلة.","🚌"],["How does she go to work?","كيف تذهب إلى العمل؟","🏢"],["She goes to work by taxi.","تذهب إلى العمل بسيارة الأجرة.","🚕"],["I go to school by bicycle.","أذهب إلى المدرسة بالدراجة.","🚲"]],
+fill:[["","How"," do you go to school?"],["He ","goes"," to work by car."],["They go to school ","by"," bus."],["How ","does"," she go to work?"]],x:["go"],
+quiz:[["How ___ he go to work?",["does","do"],0,"مع he نستخدم does."],["She ___ to school by bus.",["goes","go"],0,"مع she: goes."],["by airplane معناها:",["بالطائرة","بالقطار"],0,"airplane = طائرة."],["How do you go to school?",["I go to school by car.","Yes, I do."],0,"السؤال بـ How جوابه الوسيلة."],["They goes to work by subway.",TF,1,"الصحيح: They go."]],
+tasks:[["اكتب كيف تذهب إلى المدرسة وكيف يذهب أبوك إلى العمل.","I go to school by bus. My dad goes to work by car."],["اسأل ثلاثة من زملائك: How do you go to school? واكتب إجاباتهم.","Ali goes to school by car."]]},
+ph:{h:"ch / tch / sh",tip:"ch و tch تُنطقان «تش» كما في chicken وwatch، و sh تُنطق «ش» كما في fish.",g:[["ch",["chicken","peach","chair"]],["tch",["kitchen","watch","match"]],["sh",["fish","shell","ship"]]],sent:["The chicken is in the kitchen.","I see a fish and a ship."]}},
+
+{id:5,t:"At the Hospital",ar:"في المستشفى – أجزاء الجسم",topic:"أجزاء الجسم",set:"lab",em:"🏥",
+conv:{who:["👨","👩‍⚕️"],goal:"إعطاء العنوان وتهجئة الكلمات",lines:[[1,"What's your address?","ما عنوانك؟"],[0,"15 Green Street.","١٥ شارع جرين."],[1,"Pardon me?","عفوًا، ماذا قلت؟"],[0,"I said 15 Green Street.","قلت: ١٥ شارع جرين."],[1,"How do you spell 'Green'?","كيف تتهجّى «Green»؟"],[0,"G-R-E-E-N.","جي – آر – إي – إي – إن."],[1,"Thank you. Have a seat, please.","شكرًا. تفضّل بالجلوس."],[0,"Thanks.","شكرًا."]],
+phr:[["What's your address?","ما عنوانك؟"],["Pardon me?","عفوًا، ماذا قلت؟"],["How do you spell it?","كيف تتهجّاها؟"],["Have a seat, please.","تفضّل بالجلوس."]],
+key:["How do you spell your name?","كيف تتهجّى اسمك؟"],note:"عندما لا تسمع الكلام جيدًا قل بأدب: Pardon me? وعندما تريد معرفة كتابة كلمة اسأل: How do you spell…?",
+task:["اكتب عنوانك بالإنجليزية وتهجَّ اسمك حرفًا حرفًا.","My address is 10 Main Street. A-L-I."]},
+words:[["👁️","eye / eyes","عين / عيون"],["👂","ear / ears","أذن / آذان"],["☝️","finger / fingers","إصبع / أصابع"],["🧎","knee / knees","ركبة / ركب"],["🦵","leg / legs","رجل / أرجل"],["💪","arm / arms","ذراع / أذرع"],["✋","hand / hands","يد / أيدٍ"],["🦶","foot / feet","قدم / أقدام"]],
+winfo:"انتبه: جمع foot هو feet، وليس foots.",
+gram:{h:"His feet hurt.",note:"صفات الملكية: my (لي)، your (لك)، his (له)، her (لها)، our (لنا)، their (لهم). ونقول hurts مع المفرد (His foot hurts) و hurt مع الجمع (His feet hurt).",
+pat:[["His foot hurts.","قدمه تؤلمه.","🦶"],["Her knees hurt.","ركبتاها تؤلمانها.","🧎"],["My hand hurts.","يدي تؤلمني.","✋"],["Their eyes hurt.","عيونهم تؤلمهم.","👁️"],["Your arm hurts.","ذراعك تؤلمك.","💪"]],
+fill:[["","His"," leg hurts. (he)"],["","Her"," ear hurts. (she)"],["My fingers ","hurt","."],["His knee ","hurts","."]],x:["Their"],
+quiz:[["___ arm hurts. (she)",["Her","His"],0,"her = لها."],["My feet ___.",["hurt","hurts"],0,"feet جمع: hurt."],["His eye ___.",["hurts","hurt"],0,"eye مفرد: hurts."],["Their hands hurt. معناها:",["أيديهم تؤلمهم.","يدي تؤلمني."],0,"their = لهم."],["جمع foot هو feet.",TF,0,"صحيح: foot / feet."]],
+tasks:[["اكتب جملتين: شيء يؤلمك، وشيء يؤلم صديقك.","My head hurts. His foot hurts."],["ارسم جسم إنسان واكتب عليه أسماء ستة أجزاء بالإنجليزية.","eye, ear, arm, hand, leg, foot"]]},
+ph:{h:"voiced th / voiceless th",tip:"لـ th صوتان: صوت يشبه «ذ» كما في mother وthis، وصوت يشبه «ث» كما في bath وthree.",g:[["voiced th",["mother","that","this","father"]],["voiceless th",["bath","thirty","Thursday","three"]]],sent:["This is my mother.","I take a bath on Thursday."]}},
+
+{id:6,t:"At the Lost and Found Table",ar:"المفقودات – الأغراض الشخصية",topic:"الأغراض الشخصية",set:"school",em:"🎒",
+conv:{who:["👦","👩‍🏫"],goal:"البحث عن شيء مفقود ووصفه",lines:[[1,"What are you looking for?","عمّ تبحث؟"],[0,"My umbrella! I can't find it.","مظلّتي! لا أستطيع أن أجدها."],[1,"Don't worry. I'll help you look for it.","لا تقلق. سأساعدك في البحث عنها."],[0,"Okay. Thanks.","حسنًا. شكرًا."],[1,"What color is it?","ما لونها؟"],[0,"It's yellow and green.","إنها صفراء وخضراء."]],
+phr:[["What are you looking for?","عمّ تبحث؟"],["Don't worry.","لا تقلق."],["I'll help you.","سأساعدك."],["What color is it?","ما لونه؟"]],
+key:["Don't worry. I'll help you.","لا تقلق. سأساعدك."],note:"الألوان: red أحمر، blue أزرق، green أخضر، yellow أصفر، black أسود، white أبيض، brown بني.",
+task:["اكتب حوارًا تبحث فيه عن محفظتك وتصف لونها.","What are you looking for? My wallet. What color is it? It's black."]},
+words:[["🧥","jacket","سترة / جاكيت"],["📷","camera","كاميرا"],["☂️","umbrella","مظلّة"],["👛","wallet","محفظة"],["🪮","hairbrush","فرشاة شعر"],["🍱","lunch box","علبة الغداء"],["🔑","keys","مفاتيح"],["👓","glasses","نظّارة"]],
+gram:{h:"Whose camera is this? It's mine.",note:"نسأل عن صاحب الشيء بـ Whose (لمن). ونجيب: mine (لي)، yours (لك)، his (له)، hers (لها)، ours (لنا)، theirs (لهم). this و that للمفرد، و these و those للجمع.",
+pat:[["Whose camera is this?","لمن هذه الكاميرا؟","📷"],["It's mine.","إنها لي.","🙋"],["Whose keys are these?","لمن هذه المفاتيح؟","🔑"],["They're hers.","إنها لها.","👧"],["Whose glasses are those?","لمن تلك النظارة؟","👓"],["They're his.","إنها له.","👦"]],
+fill:[["","Whose"," wallet is this?"],["Whose keys are ","these","?"],["It's ","mine",". (I)"],["They're ","hers",". (she)"]],x:["this"],
+quiz:[["Whose umbrella is ___?",["this","these"],0,"umbrella مفرد: this."],["Whose glasses are ___?",["those","that"],0,"glasses جمع: those."],["It's ___. (she)",["hers","his"],0,"hers = لها."],["Whose jacket is this? معناها:",["لمن هذه السترة؟","ما لون السترة؟"],0,"whose = لمن."],["It's mine معناها: إنها لي.",TF,0,"صحيح."]],
+tasks:[["اكتب ثلاث جمل عن أشياء تملكها مستخدمًا mine.","The lunch box is mine. The keys are mine."],["اكتب سؤالًا بـ Whose عن شيء في الصف وأجب عنه.","Whose bag is this? It's hers."]]},
+ph:{h:"final y",tip:"لحرف y في آخر الكلمة صوتان: «آي» كما في sky وJuly، و«ي» كما في baby وcandy.",g:[["y = ai",["July","shy","sky","fly"]],["y = ee",["baby","candy","party","happy"]]],sent:["The baby has candy.","I fly my kite in the sky."]}},
+
+{id:7,t:"At the Drugstore",ar:"في الصيدلية",topic:"مشتريات الصيدلية",set:"market",em:"💊",
+conv:{who:["👧","👨‍⚕️"],goal:"السؤال عن السعر والشراء",lines:[[0,"How much are these?","بكم هذه؟"],[1,"They're two dollars each.","سعر الواحدة دولاران."],[0,"Wow! That's cheap. I'll take two.","رائع! هذا رخيص. سآخذ اثنتين."],[1,"Okay. That's four dollars.","حسنًا. المجموع أربعة دولارات."],[1,"Hey! Don't forget your change!","انتبهي! لا تنسي الباقي!"],[0,"Oops! Thanks a lot!","أوه! شكرًا جزيلًا!"]],
+phr:[["How much is this?","بكم هذا؟"],["That's cheap.","هذا رخيص."],["I'll take it.","سآخذه."],["Don't forget your change!","لا تنسَ الباقي!"]],
+key:["How much are these?","بكم هذه؟"],note:"نسأل عن سعر الشيء المفرد: How much is this? وعن الجمع: How much are these? و cheap = رخيص، expensive = غالٍ.",
+task:["اكتب حوارًا تشتري فيه صابونًا من الصيدلية.","How much is this soap? It's one dollar. I'll take it."]},
+words:[["💵","money","نقود"],["🧼","soap","صابون"],["🧴","shampoo","شامبو"],["💄","makeup","مستحضرات تجميل"],["🎞️","film","فيلم تصوير"],["💊","medicine","دواء"],["🪥","toothpaste","معجون أسنان"],["☀️","sunscreen","واقي الشمس"]],
+gram:{h:"some / any",note:"نستخدم some في الجملة المثبتة: I have some soap. ونستخدم any في النفي: I don't have any shampoo. ومع he/she نقول has و doesn't have.",
+pat:[["I have some shampoo.","عندي بعض الشامبو.","🧴"],["I don't have any soap.","ليس عندي أي صابون.","🧼"],["He has some medicine.","عنده بعض الدواء.","💊"],["She doesn't have any toothpaste.","ليس عندها أي معجون أسنان.","🪥"]],
+fill:[["I have ","some"," money."],["I don't have ","any"," sunscreen."],["He ","has"," some soap."],["She ","doesn't"," have any film."]],x:["have"],
+quiz:[["I don't have ___ shampoo.",["any","some"],0,"في النفي: any."],["He ___ some toothpaste.",["has","have"],0,"مع he: has."],["We have ___ medicine.",["some","any"],0,"في الإثبات: some."],["She doesn't have any makeup. معناها:",["ليس عندها أي مستحضرات تجميل.","عندها مستحضرات تجميل."],0,"doesn't have = ليس عندها."],["I have any soap.",TF,1,"الصحيح: I have some soap."]],
+tasks:[["اكتب جملتين: شيء عندك وشيء ليس عندك.","I have some soap. I don't have any sunscreen."],["اكتب قائمة بأربعة أشياء نشتريها من الصيدلية.","medicine, soap, shampoo, toothpaste"]]},
+ph:{h:"final s",tip:"s في آخر الكلمة تُنطق «س» بعد p وt وk كما في caps وcats وducks، وتُنطق «ز» بعد أصوات أخرى كما في bags وgirls.",g:[["s = s",["caps","cats","ducks","books"]],["s = z",["bags","girls","peas","dogs"]]],sent:["The cats sit on the bags.","The girls have two ducks."]}},
+
+{id:8,t:"In the State Park",ar:"في الحديقة العامة – الطبيعة",topic:"الطبيعة",set:"forest",em:"🌲",
+conv:{who:["👩","👦"],goal:"المحافظة على نظافة المكان",lines:[[0,"Hey! Don't do that!","هيه! لا تفعل ذلك!"],[1,"What?","ماذا؟"],[0,"Don't litter! Use the trash can.","لا ترمِ النفايات! استخدم سلة المهملات."],[1,"I'm sorry. Where is it?","أنا آسف. أين هي؟"],[0,"It's over there. It's next to the bench.","هناك. بجانب المقعد."],[1,"Oh! I see it. Thanks.","آه! أراها. شكرًا."]],
+phr:[["Don't litter!","لا ترمِ النفايات!"],["Use the trash can.","استخدم سلة المهملات."],["It's over there.","إنها هناك."],["It's under the tree.","إنها تحت الشجرة."]],
+key:["Don't litter!","لا ترمِ النفايات!"],note:"حروف المكان: next to (بجانب)، under (تحت)، on (على)، in (في). والمسلم يحافظ على نظافة المكان.",
+task:["اكتب لافتة بالإنجليزية تدعو إلى نظافة الحديقة.","Don't litter! Use the trash can."]},
+words:[["🌱","grass","عشب"],["🏖️","sand","رمل"],["❄️","snow","ثلج"],["🦌","wildlife","الحياة البرية"],["🥾","trail / trails","ممر / ممرات للمشي"],["🌳","tree / trees","شجرة / أشجار"],["⛰️","mountain / mountains","جبل / جبال"],["🏞️","river / rivers","نهر / أنهار"]],
+gram:{h:"There's some… / There are some…",note:"There's some لما لا يُعدّ مثل grass وsand، و There are some للجمع مثل trees. وفي النفي: There isn't any sand و There aren't any trails.",
+pat:[["There's some grass.","يوجد بعض العشب.","🌱"],["There isn't any sand.","لا يوجد أي رمل.","🏖️"],["There are some trees.","توجد بعض الأشجار.","🌳"],["There aren't any rivers.","لا توجد أي أنهار.","🏞️"]],
+fill:[["There's ","some"," snow."],["There ","are"," some mountains."],["There isn't ","any"," grass."],["There ","aren't"," any trails."]],x:["is"],
+quiz:[["There ___ some trees.",["are","is"],0,"trees جمع: are."],["There isn't ___ snow.",["any","some"],0,"في النفي: any."],["There's some sand. معناها:",["يوجد بعض الرمل.","لا يوجد رمل."],0,"There's = يوجد."],["There ___ any rivers.",["aren't","isn't"],0,"rivers جمع: aren't."],["Don't litter معناها: لا ترمِ النفايات.",TF,0,"صحيح."]],
+tasks:[["اكتب ثلاث جمل عن مكان جميل في اليمن: ماذا يوجد فيه؟","There are some mountains. There's some grass."],["ارسم حديقة واكتب أسماء أربعة أشياء فيها بالإنجليزية.","trees, grass, river, trail"]]},
+ph:{h:"final es",tip:"نضيف es للجمع بعد x وs وsh وch، وتُنطق «إز» كما في boxes وbuses.",g:[["es",["boxes","buses","pencil cases","sandwiches","dishes"]]],x:[["cats",1],["books",1],["pens",1]],sent:["The buses have boxes.","I have two sandwiches."]}},
+
+{id:9,t:"In the Kitchen",ar:"في المطبخ – الأطعمة والتوابل",topic:"الأطعمة والتوابل",set:"kitchen",em:"🍳",
+conv:{who:["👦","👧"],goal:"اقتراح وجبة خفيفة والتعبير عمّا نحب",lines:[[0,"I'm hungry.","أنا جائع."],[1,"Me, too. Let's have a snack.","وأنا أيضًا. لنتناول وجبة خفيفة."],[0,"Do you want some cheese?","هل تريدين بعض الجبن؟"],[1,"No, thanks. I don't like cheese.","لا، شكرًا. لا أحب الجبن."],[0,"What about some banana bread?","ما رأيك في بعض خبز الموز؟"],[1,"Mmm! That sounds good.","ممم! فكرة لذيذة."]],
+phr:[["I'm hungry.","أنا جائع."],["Me, too.","وأنا أيضًا."],["No, thanks.","لا، شكرًا."],["That sounds good.","فكرة جيدة."]],
+key:["Let's have a snack.","لنتناول وجبة خفيفة."],note:"نرفض بأدب: No, thanks. ونقترح: What about…? (ما رأيك في…؟).",
+task:["اكتب حوارًا تقترح فيه على أخيك وجبة خفيفة.","I'm hungry. Me, too. What about some fruit? Sounds good."]},
+words:[["🧂","salt","ملح"],["🫑","pepper","فلفل"],["🫘","tofu","توفو (جبن الصويا)"],["🌶️","hot sauce","صلصة حارّة"],["🍜","instant noodles","معكرونة سريعة التحضير"],["🥒","pickles","مخلّل"],["🍄","mushrooms","فطر (مشروم)"],["🌱","bean sprouts","براعم الفاصوليا"]],
+gram:{h:"Is there any…? / Are there any…?",note:"نسأل: Is there any salt? لما لا يُعدّ، و Are there any pickles? للجمع. ونجيب: Yes, there is أو No, there isn't، و Yes, there are أو No, there aren't.",
+pat:[["Is there any salt?","هل يوجد أي ملح؟","🧂"],["Yes, there is.","نعم، يوجد.","👍"],["Are there any mushrooms?","هل يوجد أي فطر؟","🍄"],["No, there aren't.","لا، لا يوجد.","👎"]],
+fill:[["","Is"," there any hot sauce?"],["","Are"," there any pickles?"],["Yes, there ","is","."],["No, there ","aren't","."]],x:["isn't"],
+quiz:[["___ there any bean sprouts?",["Are","Is"],0,"bean sprouts جمع: Are."],["Is there any tofu? — Yes, there ___.",["is","are"],0,"Yes, there is."],["Are there any pickles? — No, there ___.",["aren't","isn't"],0,"No, there aren't."],["I'm hungry معناها:",["أنا جائع.","أنا متعب."],0,"hungry = جائع."],["Is there any pepper? سؤال صحيح.",TF,0,"صحيح."]],
+tasks:[["افتح مطبخ بيتكم واكتب: Is there any…? عن ثلاثة أشياء مع الإجابة.","Is there any salt? Yes, there is."],["اكتب أسماء أربعة أطعمة تحبها بالإنجليزية.","pickles, mushrooms, noodles, bread"]]},
+ph:{h:"br / gr / pr",tip:"نسمع الحرفين معًا في أول الكلمة: br كما في bread، و gr كما في green، و pr كما في prize.",g:[["br",["bread","brown","brush"]],["gr",["grandmother","green","grapes"]],["pr",["present","prize","print"]]],sent:["Grandmother has brown bread.","The prize is a green present."]}},
+
+{id:10,t:"Downtown",ar:"في وسط المدينة – المباني العامة",topic:"المباني العامة",set:"city",em:"🏙️",
+conv:{who:["👧","👦","👩"],goal:"إرجاع شيء مفقود إلى صاحبه",lines:[[0,"Look! Whose bag is this?","انظر! لمن هذه الحقيبة؟"],[1,"Maybe it's hers. Let's ask.","ربما هي لها. لنسألها."],[0,"Excuse me.","عفوًا."],[2,"Yes?","نعم؟"],[0,"Is this your bag?","هل هذه حقيبتك؟"],[2,"Yes, it is! Thank you so much.","نعم، إنها لي! شكرًا جزيلًا."],[0,"You're welcome.","على الرحب والسعة."]],
+phr:[["Maybe it's his.","ربما هي له."],["Let's ask.","لنسأل."],["Thank you so much.","شكرًا جزيلًا."],["You're welcome.","على الرحب والسعة."]],
+key:["You're welcome.","على الرحب والسعة."],note:"عندما يشكرك أحد قل: You're welcome. والمسلم يعيد الشيء المفقود إلى صاحبه.",
+task:["اكتب حوارًا تُعيد فيه مفاتيح إلى صاحبها.","Are these your keys? Yes! Thank you. You're welcome."]},
+words:[["🏛️","museum","متحف"],["🎬","movie theater","سينما"],["🏬","department store","متجر كبير"],["🏥","hospital","مستشفى"],["🍽️","restaurant","مطعم"],["📚","bookstore","مكتبة لبيع الكتب"],["🥖","bakery","مخبز"],["💊","drugstore","صيدلية"]],
+gram:{h:"I was… / They were…",note:"was ماضي am وis، و were ماضي are. نقول: I was، he was، she was، و we were، you were، they were. وفي النفي: wasn't و weren't.",
+pat:[["I was at the bookstore.","كنت في المكتبة.","📚"],["I wasn't at the hospital.","لم أكن في المستشفى.","🏥"],["They were at the bakery.","كانوا في المخبز.","🥖"],["They weren't at the museum.","لم يكونوا في المتحف.","🏛️"]],
+fill:[["She ","was"," at the restaurant."],["We ","were"," at the movie theater."],["He ","wasn't"," at the drugstore."],["They ","weren't"," at the hospital."]],x:["are"],
+quiz:[["They ___ at the museum.",["were","was"],0,"they: were."],["I ___ at the bakery.",["was","were"],0,"I: was."],["He wasn't at the hospital. معناها:",["لم يكن في المستشفى.","كان في المستشفى."],0,"wasn't = لم يكن."],["You're welcome تقال ردًّا على:",["Thank you.","Excuse me."],0,"ردًّا على الشكر."],["We was at the bookstore.",TF,1,"الصحيح: We were."]],
+tasks:[["اكتب أين كنت أمس، وأين لم تكن.","I was at the bakery. I wasn't at the museum."],["اكتب أسماء ثلاثة مبانٍ في مدينتك بالإنجليزية.","hospital, bakery, restaurant"]]},
+ph:{h:"cr / dr / tr",tip:"نسمع الحرفين معًا في أول الكلمة: cr كما في crab، و dr كما في dress، و tr كما في tree.",g:[["cr",["crab","cry","crayon"]],["dr",["dream","dress","drum"]],["tr",["tree","truck","train"]]],sent:["The crab is in the truck.","I have a red dress and a drum."]}},
+
+{id:11,t:"At Home",ar:"في البيت – أماكن المنزل",topic:"أماكن المنزل",set:"home",em:"🏡",
+conv:{who:["👦","👨","👧"],goal:"الاستئذان قبل الخروج",lines:[[0,"I'm bored.","أنا أشعر بالملل."],[2,"So am I. Let's play soccer.","وأنا كذلك. لنلعب كرة القدم."],[0,"Dad! We're going outside.","أبي! سنخرج إلى الخارج."],[1,"Remember, you have to do your homework.","تذكّروا، عليكم أن تحلّوا الواجب."],[0,"I know, Dad.","أعرف يا أبي."],[1,"Be back at five.","عودوا في الساعة الخامسة."],[2,"All right. Bye!","حسنًا. إلى اللقاء!"],[1,"Bye, kids. Have fun!","إلى اللقاء يا أولاد. استمتعوا!"]],
+phr:[["I'm bored.","أنا أشعر بالملل."],["So am I.","وأنا كذلك."],["Be back at six.","عُد في السادسة."],["Have fun!","استمتع!"]],
+key:["Have fun!","استمتع!"],note:"قبل أن تخرج من البيت استأذن والديك، وعُد في الوقت الذي يحدّدانه.",
+task:["اكتب حوارًا تستأذن فيه أمك للعب مع أصدقائك.","Mom! Let's play outside. Be back at five. All right!"]},
+words:[["🛁","bathroom","الحمّام"],["🍽️","dining room","غرفة الطعام"],["🛏️","bedroom","غرفة النوم"],["🌳","yard","الفناء"],["🚪","hall","الممر"],["🛋️","living room","غرفة الجلوس"],["🍳","kitchen","المطبخ"],["🪜","basement","القبو"]],
+gram:{h:"Was she in the yard?",note:"نسأل في الماضي: Was he/she…? و Were they…?. ونجيب: Yes, she was أو No, she wasn't، و Yes, they were أو No, they weren't.",
+pat:[["Was she in the yard?","هل كانت في الفناء؟","🌳"],["No, she wasn't. She was in the hall.","لا. كانت في الممر.","🚪"],["Were they in the kitchen?","هل كانوا في المطبخ؟","🍳"],["Yes, they were.","نعم، كانوا.","👍"]],
+fill:[["","Was"," he in the bedroom?"],["","Were"," they in the basement?"],["Yes, he ","was","."],["No, they ","weren't","."]],x:["wasn't"],
+quiz:[["___ they in the living room?",["Were","Was"],0,"they: Were."],["Was she in the bathroom? — No, she ___.",["wasn't","weren't"],0,"she: wasn't."],["Were you in the yard? — Yes, I ___.",["was","were"],0,"I: was."],["I'm bored معناها:",["أشعر بالملل.","أنا سعيد."],0,"bored = ملل."],["Have fun معناها: استمتع.",TF,0,"صحيح."]],
+tasks:[["ارسم مخطط بيتك واكتب أسماء الغرف بالإنجليزية.","bedroom, kitchen, bathroom, living room"],["اكتب سؤالًا بـ Was وأجب عنه.","Was my mom in the kitchen? Yes, she was."]]},
+ph:{h:"fl / pl / sl",tip:"نسمع الحرفين معًا في أول الكلمة: fl كما في flag، و pl كما في play، و sl كما في sleep.",g:[["fl",["flag","fly","flower"]],["pl",["play","plum","plate"]],["sl",["sleep","slide","slow"]]],sent:["I play on the slide.","The flag is near the flower."]}},
+
+{id:12,t:"Around the House",ar:"الأنشطة اليومية",topic:"الأنشطة اليومية",set:"home",em:"📞",
+conv:{who:["👦","👩"],goal:"الاتصال الهاتفي والرقم الخطأ",lines:[[0,"Hello? Is Sam there, please?","مرحبًا؟ هل سام موجود من فضلك؟"],[1,"I'm sorry. You have the wrong number.","آسفة. الرقم خطأ."],[0,"Is this 245-3197?","هل هذا الرقم ٢٤٥٣١٩٧؟"],[1,"No, it isn't. It's 245-3196.","لا. هذا الرقم ٢٤٥٣١٩٦."],[0,"Sorry.","آسف."],[1,"That's okay. Good-bye.","لا بأس. مع السلامة."]],
+phr:[["Is Ted there, please?","هل تيد موجود من فضلك؟"],["You have the wrong number.","الرقم خطأ."],["That's okay.","لا بأس."],["Good-bye.","مع السلامة."]],
+key:["Is Sam there, please?","هل سام موجود من فضلك؟"],note:"في الهاتف نبدأ بـ Hello. ونسأل عن الشخص: Is … there, please? وإذا أخطأنا الرقم نعتذر: Sorry.",
+task:["اكتب حوارًا هاتفيًّا قصيرًا تسأل فيه عن صديقك.","Hello? Is Omar there, please? Yes. Just a minute."]},
+words:[["🧼","wash my hands","أغسل يديّ"],["🪥","brush my teeth","أفرّش أسناني"],["🧹","clean my room","أنظّف غرفتي"],["📞","call a friend","أتصل بصديق"],["🎹","practice the piano","أتدرّب على البيانو"],["🕺","dance","أرقص"],["🎮","play video games","ألعب ألعاب الفيديو"],["🍪","bake cookies","أخبز البسكويت"]],
+gram:{h:"I called a friend. / I didn't dance.",note:"للتحدث عن الماضي نضيف ed للفعل: call ← called، wash ← washed. وفي النفي نستخدم didn't مع الفعل بدون ed: I didn't dance.",
+pat:[["I called a friend.","اتصلت بصديق.","📞"],["I didn't dance.","لم أرقص.","🚫"],["She washed her hands.","غسلت يديها.","🧼"],["He didn't play video games.","لم يلعب ألعاب الفيديو.","🎮"]],
+fill:[["Yesterday I ","cleaned"," my room."],["She ","baked"," cookies."],["I ","didn't"," practice the piano."],["He didn't ","call"," a friend."]],x:["called"],
+quiz:[["Yesterday I ___ my teeth.",["brushed","brush"],0,"في الماضي نضيف ed."],["I didn't ___ cookies.",["bake","baked"],0,"بعد didn't يأتي الفعل بدون ed."],["She washed her hands. معناها:",["غسلت يديها.","تغسل يديها."],0,"ed تدل على الماضي."],["You have the wrong number معناها:",["الرقم خطأ.","الرقم صحيح."],0,"wrong = خطأ."],["I didn't danced.",TF,1,"الصحيح: I didn't dance."]],
+tasks:[["اكتب ثلاثة أشياء فعلتها أمس وشيئًا لم تفعله.","I washed my hands. I cleaned my room. I called a friend. I didn't play video games."],["اكتب جدولًا لأعمالك اليومية بالإنجليزية.","brush my teeth, clean my room, do homework"]]},
+ph:{h:"sm / sn / sp",tip:"نسمع الحرفين معًا في أول الكلمة: sm كما في smile، و sn كما في snake، و sp كما في spider.",g:[["sm",["smell","smile","small"]],["sn",["snake","sneeze","snow"]],["sp",["spell","spider","spoon"]]],sent:["The small snake can smile.","A spider is on the spoon."]}}
+]);
 </script>
 <script>
 {
 SUBJECT.id="sci";SUBJECT.icon="🔬";SUBJECT.cls="sci";
 const SUBJECTS=[SUBJECT].concat(window.EXTRA_SUBJECTS||[]);
 const toAr=s=>String(s).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-const norm=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[\s,،]/g,"");
+const norm=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[\s,،]/g,"").toLowerCase().replace(/[’]/g,"'");
 function arDeep(o){if(typeof o==="string")return toAr(o);if(Array.isArray(o))return o.map(arDeep);if(o&&typeof o==="object"){const r={};for(const k in o)r[k]=(k==="set"||k==="type")?o[k]:arDeep(o[k]);return r}return o}
 SUBJECTS.forEach(s=>{if(s.digits==="ar"){const keep=s.units;s.units=keep.map(u=>{const c=arDeep(u);c.id=u.id;return c})}s.units.forEach(u=>{u.s=s;u.k=s.id==="sci"?String(u.id):s.pre+u.id;u.h=(s.id==="sci"?"u":s.pre)+u.id})});
 function hsh(s){let x=2166136261;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0}
@@ -2844,7 +3087,7 @@ app.innerHTML=`<section class="hero ${S0.cls}"><div class="wrap"><div style="pad
 <section class="band"><div class="wrap"><h2>وحدات الكتاب</h2><div class="grid">${SU.map(u=>{const p=uprog(u);return `<a class="card lcard" href="#${u.h}"><span class="lnum">${u.id}</span><span class="small">الوحدة ${["","الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة","الحادية عشرة"][u.id]||u.id}</span><h3>${u.name}</h3><span class="small">${u.lessons.length} دروس · ${u.lessons.length} فيديوهات · اختبار نهائي</span><div class="bar"><i style="width:${p}%"></i></div><span class="small">${p===100?'<span class="done-badge">مكتملة ✓</span>':p+"٪ مكتملة"}</span></a>`}).join("")}
 ${(()=>{const m=[];for(let i=1;i<=S0.total;i++)if(!SU.some(u=>u.id===i))m.push(i);return m.length?`<div class="card lcard soon"><span class="lnum">${m.length>2?m[0]+"–"+m[m.length-1]:m.join(" و")}</span><h3>${m.length>1?"بقية الوحدات":"الوحدة "+m[0]}</h3><span class="small">تُضاف قريبًا بنفس الطريقة.</span></div>`:""})()}</div></div></section>`}
 function home(){crumb([]);
-app.innerHTML=`<section class="hero"><div class="wrap"><div style="padding-bottom:26px"><span class="tag">الصف الثالث الأساسي</span><h1>تطبيقي التعليمي</h1><p>اختر المادة لتبدأ: دروس مصوّرة، فيديوهات تفاعلية، أنشطة، واختبارات.</p></div>${scene}</div></section>
+app.innerHTML=`<section class="hero"><div class="wrap"><div style="padding-bottom:26px"><span class="tag">تطبيق تعليمي تفاعلي</span><h1>الصف الثالث</h1><p>اختر المادة لتبدأ: دروس مصوّرة، فيديوهات تفاعلية، أنشطة، واختبارات.</p></div>${scene}</div></section>
 <section class="band"><div class="wrap"><h2>المواد الدراسية</h2><div class="grid">${SUBJECTS.map(s=>{const p=Math.round(s.units.reduce((a,u)=>a+uprog(u),0)/s.total);return `<a class="card lcard subj ${s.cls}" href="#${s.id}"><span class="lnum" style="font-size:52px">${s.icon}</span><h3>${s.name}</h3><span class="small">${s.units.length} وحدات${s.units.length<s.total?" من "+s.total:""} · ${s.units.reduce((a,u)=>a+u.lessons.length,0)} درسًا</span><div class="bar"><i style="width:${p}%"></i></div><span class="small">${p}٪ مكتمل</span></a>`}).join("")}
 <div class="card lcard soon"><span class="lnum" style="font-size:52px">📚</span><h3>مواد أخرى</h3><span class="small">تُضاف قريبًا.</span></div></div></div></section>`}
 function unitPage(u){crumb([[u.s.name,u.s.id],[`الوحدة ${u.id}`]]);const p=uprog(u),ex=S.ex[u.k]||{};const run=ex.start&&Date.now()-ex.start<DUR;
@@ -2863,7 +3106,8 @@ if(tab===3)b.innerHTML=tasks(l,p);
 if(tab===4)b.innerHTML=quiz(l,p);
 const nx=li<u.lessons.length-1?`<a class="btn alt" href="#${u.h}-l${li+2}">الدرس التالي ←</a>`:`<a class="btn alt" href="#${u.h}-exam">الاختبار النهائي ←</a>`;
 b.insertAdjacentHTML("beforeend",`<div class="row" style="margin-top:24px">${tab<4?`<button class="btn" data-tab="${tab+1}">التالي: ${TABS[tab+1]}</button>`:nx}<a class="btn ghost" href="#${u.h}">دروس الوحدة</a></div>`)}
-function content(l){let h="";if(l.ayH)h+=`<h2>📖 أنا أتلو</h2>${l.ayH}<p class="small">🎧 اقرأ الآيات مع معلمك أو استمع إلى قارئ متقن، ثم ردّدها حتى تحفظها.</p>`;
+function content(l){return fmt(content0(l))}
+function content0(l){let h="";if(l.ayH)h+=`<h2>📖 أنا أتلو</h2>${l.ayH}<p class="small">🎧 اقرأ الآيات مع معلمك أو استمع إلى قارئ متقن، ثم ردّدها حتى تحفظها.</p>`;
 if(l.secs)h+=`<div class="grid">${l.secs.map(s=>`<div class="card sec"><span class="em">${s.e}</span><h3>${s.h}</h3><p style="margin:0">${s.p}</p><div class="chips">${s.c.map(c=>`<span class="chip"><b>${c[0]}</b>${c[1]}</span>`).join("")}</div></div>`).join("")}</div>`;
 if(l.cycle)h+=`<div class="info" style="margin:16px 0"><h3>${l.cycle.h}</h3><div class="cycle">${l.cycle.s.map(c=>`<span>${c}</span>`).join("<b>←</b>")}</div></div>`;
 if(l.table)h+=`<table class="stack"><thead><tr>${l.table.h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${l.table.r.map(r=>`<tr><td class="e">${r[0]}</td><td><b>${r[1]}</b></td>${r.slice(2).map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
@@ -2875,7 +3119,7 @@ function isRight(a,i,b){const w=words(a);if(a.type==="sort")return a.items[i][2]
 function colAns(it){const n=it.c.map(x=>+norm(x));return String(it.op==="-"?n.slice(1).reduce((a,b)=>a-b,n[0]):it.op==="×"?n.reduce((a,b)=>a*b,1):n.reduce((a,b)=>a+b,0))}
 function itemAns(it){return Array.isArray(it)?it[1]:(it.a!=null?it.a:colAns(it))}
 function inputAct(p,a,i){const k=p+"-a"+i,dn=S.done[k];mem[k]=mem[k]||{v:{},c:{}};const m=mem[k];
-const box=(j)=>`<input class="ans ${m.c[j]===1?"ok":m.c[j]===0?"bad":""}" inputmode="numeric" autocomplete="off" dir="ltr" data-in="${k}|${j}" value="${esc(m.v[j]||"")}" aria-label="الإجابة ${j+1}">`;
+const box=(j)=>`<input class="ans ${m.c[j]===1?"ok":m.c[j]===0?"bad":""}" inputmode="${a.kb||"numeric"}" autocapitalize="off" spellcheck="false" autocomplete="off" dir="ltr" data-in="${k}|${j}" value="${esc(m.v[j]||"")}" aria-label="الإجابة ${j+1}">`;
 const items=a.q.map((it,j)=>{if(Array.isArray(it))return `<div class="iq"><span class="iqt">${it[0]}</span>${box(j)}${m.c[j]===0?`<span class="hint">حاول مرة أخرى</span>`:""}</div>`;
 const w=Math.max(...it.c.map(x=>x.length))+1;return `<div class="iq col"><table class="colm" dir="ltr">${it.c.map((x,r)=>`<tr><td class="dg">${x}</td><td class="op">${r===it.c.length-1?(it.op==="-"?"−":it.op==="×"?"×":"+"):""}</td></tr>`).join("")}<tr><td class="ln">${box(j)}</td><td></td></tr></table>${m.c[j]===0?`<span class="hint">${it.op==="×"?"راجع جدول الضرب":"راجع الحمل أو الاستلاف"}</span>`:""}</div>`}).join("");
 return `<div class="card act" id="a${k}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">نشاط ${i+1}: ${a.t}</h3>${dn?'<span class="done-badge">أنجزته ✓</span>':""}</div><p class="small" style="margin:4px 0 0">اكتب الإجابة في المربع، ثم اضغط «تحقّق».</p><div class="iqs ${a.q.some(x=>!Array.isArray(x))?"cols":""}">${items}</div><div class="row" style="margin-top:12px"><button class="btn" data-icheck="${k}">تحقّق من إجاباتي</button>${dn?`<button class="btn ghost" style="min-height:40px;padding:4px 14px;font-size:15px" data-reset="${k}">↺ أعد النشاط</button>`:""}</div><div class="msg ${m.ok?"ok":m.bad?"bad":""}" aria-live="polite">${m.msg||""}</div></div>`}
@@ -2907,27 +3151,34 @@ function endDrag(drop){if(!dd)return;const d=dd;dd=null;if(!d.g)return;d.g.remov
 if(drop&&d.over){d.over.classList.remove("over");const [k,i]=d.el.dataset.drag.split("|"),[k2,b]=d.over.dataset.drop.split("|");if(k===k2)attempt(k,+i,+b)}}
 document.addEventListener("pointerup",()=>endDrag(true));document.addEventListener("pointercancel",()=>endDrag(false));
 /* ---------- المهام والاختبار القصير ---------- */
-function tasks(l,p){return `<p class="small">اكتب إجابتك في المربع، ثم اضغط «أنهيت المهمة» لترى إجابة نموذجية تقارن بها إجابتك.</p>`+l.tasks.map((t,i)=>{const k=p+"-t"+i,s=S.tasks[k]||{};return `<div class="card act"><div class="row" style="justify-content:space-between"><h3 style="margin:0">مهمة ${i+1}</h3>${s.d?'<span class="done-badge">منجزة ✓</span>':""}</div><p>${t[0]}</p><label class="small" for="t${k}">إجابتي:</label><textarea id="t${k}" data-t="${k}" placeholder="اكتب هنا…">${esc(s.v||"")}</textarea><div class="row" style="margin-top:10px"><button class="btn" data-td="${k}">${s.d?"تحديث الإجابة":"أنهيت المهمة"}</button></div>${s.d?`<div class="info" style="margin-top:12px"><b>إجابة نموذجية:</b> ${t[1]}</div>`:""}</div>`}).join("")}
+function tasks(l,p){return fmt(tasks0(l,p))}
+function tasks0(l,p){return `<p class="small">اكتب إجابتك في المربع، ثم اضغط «أنهيت المهمة» لترى إجابة نموذجية تقارن بها إجابتك.</p>`+l.tasks.map((t,i)=>{const k=p+"-t"+i,s=S.tasks[k]||{};return `<div class="card act"><div class="row" style="justify-content:space-between"><h3 style="margin:0">مهمة ${i+1}</h3>${s.d?'<span class="done-badge">منجزة ✓</span>':""}</div><p>${t[0]}</p><label class="small" for="t${k}">إجابتي:</label><textarea id="t${k}" data-t="${k}" placeholder="اكتب هنا…">${esc(s.v||"")}</textarea><div class="row" style="margin-top:10px"><button class="btn" data-td="${k}">${s.d?"تحديث الإجابة":"أنهيت المهمة"}</button></div>${s.d?`<div class="info" style="margin-top:12px"><b>إجابة نموذجية:</b> ${t[1]}</div>`:""}</div>`}).join("")}
 function quiz(l,p){const m=mem["q"+p]=mem["q"+p]||{};const n=Object.keys(m).length,sc=l.quiz.filter((q,i)=>m[i]===q[2]).length;
 return `<p class="small">اختر الإجابة الصحيحة، وستعرف النتيجة فورًا.</p>`+l.quiz.map((q,i)=>`<div class="card q"><b><span class="qn">${i+1}</span>${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button class="opt ${m[i]!=null?(j===q[2]?"right":m[i]===j?"wrong":""):""}" data-qz="${p}" data-q="${i}" data-o="${j}" ${m[i]!=null?"disabled":""}>${o}</button>`).join("")}</div>${m[i]!=null?`<div class="why">${m[i]===q[2]?"✔️ أحسنت! ":"✖️ الإجابة الصحيحة: "+q[1][q[2]]+". "}${q[3]}</div>`:""}</div>`).join("")+(n===l.quiz.length?`<div class="key">نتيجتك: ${sc} من ${l.quiz.length} ${sc===l.quiz.length?"🏆 ممتاز!":sc>=3?"👍 جيد جدًّا":"💪 راجع الدرس وحاول مرة أخرى"}</div><button class="btn ghost" style="margin-top:10px" data-retry="${p}">أعد الاختبار القصير</button>`:"")}
 /* ---------- الفيديو التفاعلي ---------- */
-const synth=window.speechSynthesis;let arVoice=null;
+const synth=window.speechSynthesis;let arVoice=null,enVoice=null;
+function pickEn(){try{const vs=synth.getVoices().filter(v=>/^en/i.test(v.lang));const rank=v=>(/natural|online|neural|google/i.test(v.name)?4:0)+(/en-US/i.test(v.lang)?2:/en-GB/i.test(v.lang)?1:0)+(v.localService?1:0);vs.sort((a,b)=>rank(b)-rank(a));enVoice=vs[0]||null}catch(e){}}
+const SAY=/\[\[(.+?)\]\]/g;const plainT=t=>String(t).replace(SAY,"$1");
+function fmt(h){return String(h).replace(SAY,(m,x)=>`<button type="button" class="say" data-say="${x.replace(/"/g,"&quot;")}" dir="ltr"><span aria-hidden="true">🔊</span> ${x}</button>`)}
+function sayEn(x){if(!synth)return;try{synth.cancel();pickEn();const u=new SpeechSynthesisUtterance(x);u.lang="en-US";if(enVoice)u.voice=enVoice;u.rate=.85;synth.speak(u)}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".say");if(b){e.preventDefault();e.stopPropagation();sayEn(b.dataset.say)}},true);
 function pickVoice(){try{const vs=synth.getVoices().filter(v=>/^ar/i.test(v.lang)||/arab/i.test(v.name));const rank=v=>(/natural|online|neural/i.test(v.name)?4:0)+(/ar-SA/i.test(v.lang)?2:0)+(v.localService?1:0);vs.sort((a,b)=>rank(b)-rank(a));arVoice=vs[0]||null}catch(e){}}
 let voicesTried=0;function ensureVoice(){if(!synth||arVoice)return;pickVoice();if(!arVoice&&voicesTried++<10)setTimeout(()=>{pickVoice();if(V&&document.getElementById("vid"))drawVid();if(!arVoice)ensureVoice()},400)}
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
 function hush(){try{synth&&synth.cancel()}catch(e){}clearTimeout(V&&V.tm)}
 function speak(t,cb){const tok=V.tok;let fired=false;const go=()=>{if(fired||tok!==V.tok)return;fired=true;cb()};
-const est=Math.max(3500,t.length*95);
+const parts=[];String(t).split(/\[\[|\]\]/).forEach((x,k)=>{if(x.trim())parts.push({en:k%2===1,x})});
+const est=Math.max(3500,plainT(t).length*95);
 if(V.mute||!synth){V.tm=setTimeout(go,est);return}
-try{const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";if(arVoice)u.voice=arVoice;u.rate=.9;u.onend=()=>setTimeout(go,700);u.onerror=()=>setTimeout(go,est);synth.speak(u);V.tm=setTimeout(go,est*1.6+3000)}catch(e){V.tm=setTimeout(go,est)}}
+try{if(parts.some(q=>q.en))pickEn();let n=0;const next=()=>{if(tok!==V.tok)return;if(n>=parts.length){setTimeout(go,700);return}const q=parts[n++];const u=new SpeechSynthesisUtterance(q.x);if(q.en){u.lang="en-US";if(enVoice)u.voice=enVoice;u.rate=.8}else{u.lang="ar-SA";if(arVoice)u.voice=arVoice;u.rate=.9}u.onend=()=>setTimeout(next,q.en?350:150);u.onerror=()=>setTimeout(next,150);synth.speak(u)};next();V.tm=setTimeout(go,est*1.8+3000+parts.length*800)}catch(e){V.tm=setTimeout(go,est)}}
 function germ(stage){return `<svg class="germ" viewBox="0 0 160 90" aria-hidden="true"><ellipse cx="80" cy="48" rx="9" ry="6" fill="#a0612f" stroke="#5a3214" stroke-width="1"/><path class="draw" d="M80 53 Q79 64 81 76 Q82 82 80 88" fill="none" stroke="#f3ead4" stroke-width="2.2" stroke-linecap="round"/><path class="draw d2" d="M80 64 Q74 68 70 74 M80 70 Q87 73 90 79" fill="none" stroke="#f3ead4" stroke-width="1.3" stroke-linecap="round"/>${stage>1?`<path class="draw d2" d="M80 43 Q81 32 80 18" fill="none" stroke="#4a9a3a" stroke-width="2.6" stroke-linecap="round"/><path class="leaf" d="M80 20 Q70 10 64 16 Q70 22 80 20Z" fill="#5cb847"/><path class="leaf" d="M80 20 Q90 10 96 16 Q90 22 80 20Z" fill="#5cb847"/>`:""}</svg>`}
-function stageHTML(sc){return `${sc.g?germ(sc.g):""}${sc.a.map((x,j)=>{const [e,l,t,sz,an,lab,isTxt]=x;return `<div class="actor ${isTxt?"txt":""}" style="left:${l}%;top:${t}%;${sz?`font-size:${sz}cqw`:""}"><span class="an-${an}" style="animation-delay:${an==="pop"?j*.25:j*.3}s">${e}</span>${lab?`<small>${lab}</small>`:""}</div>`}).join("")}`}
+function stageHTML(sc){return `${sc.g?germ(sc.g):""}${sc.a.map((x,j)=>{const [e,l,t,sz,an,lab,isTxt]=x;return `<div class="actor ${isTxt?"txt":""}${isTxt===2?" pill":""}" style="left:${l}%;top:${t}%;${sz?`font-size:${sz}cqw`:""}"><span class="an-${an}" style="animation-delay:${an==="pop"?j*.25:j*.3}s">${e}</span>${lab?`<small>${lab}</small>`:""}</div>`}).join("")}`}
 function drawVid(){const el=document.getElementById("vid");if(!el)return;const sc=V.l.video[V.i],n=V.l.video.length;
 let ov="";
 if(V.end)ov=`<div class="vq"><div class="box" style="text-align:center"><h3>🎉 أحسنت! أنهيت مشاهدة الفيديو</h3><p class="small">حصلت على ١٠ نقاط</p><div class="row" style="justify-content:center"><button class="btn" data-v="restart">↺ شاهد مرة أخرى</button><button class="btn alt" data-tab="1">📖 انتقل إلى الدرس</button></div></div></div>`;
 else if(sc.q&&V.wait){const q=sc.q,a=V.ans;ov=`<div class="vq"><div class="box"><h3>❓ ${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button class="opt ${a!=null?(j===q[2]?"right":a===j?"wrong":""):""}" data-vq="${j}" ${a!=null?"disabled":""}>${o}</button>`).join("")}</div>${a!=null?`<div class="why">${a===q[2]?"✔️ أحسنت! ":"✖️ "}${q[3]}</div><button class="btn" style="margin-top:10px" data-v="cont">متابعة ▶</button>`:""}</div></div>`}
 else if(!V.play&&V.i===0&&!V.started)ov=`<button class="startov" data-v="play" aria-label="تشغيل الفيديو"><b>▶</b></button>`;
-const so=ov.startsWith('<button class="startov"');el.innerHTML=`<div class="sw"><div class="stage set-${sc.set}">${stageHTML(sc)}${sc.ayH||""}${so?ov:""}</div>${so?"":ov}</div><div class="cap" aria-live="polite">${sc.t}</div><div class="ctrl"><button data-v="prev" aria-label="المشهد السابق">⏭</button><button class="playb" data-v="${V.play?"pause":"play"}" aria-label="${V.play?"إيقاف مؤقت":"تشغيل"}">${V.play?"⏸":"▶"}</button><button data-v="next" aria-label="المشهد التالي">⏮</button><div class="segs">${V.l.video.map((_,j)=>`<i class="${j<V.i?"on":j===V.i?"cur":""}"></i>`).join("")}</div><button data-v="mute" aria-label="الصوت">${V.mute?"🔇":"🔊"}</button></div>${V.play&&!V.mute&&synth&&!arVoice&&voicesTried>=10?'<p class="small" style="margin:6px 0 0">🔇 لا يوجد صوت عربي مثبّت في هذا الجهاز، لذلك لا تسمع التعليق. تابع النص المكتوب، أو ثبّت صوتًا عربيًا من إعدادات الجهاز.</p>':""}`}
+const so=ov.startsWith('<button class="startov"');el.innerHTML=`<div class="sw"><div class="stage set-${sc.set}">${stageHTML(sc)}${sc.ayH||""}${so?ov:""}</div>${so?"":ov}</div><div class="cap" aria-live="polite">${fmt(sc.t)}</div><div class="ctrl"><button data-v="prev" aria-label="المشهد السابق">⏭</button><button class="playb" data-v="${V.play?"pause":"play"}" aria-label="${V.play?"إيقاف مؤقت":"تشغيل"}">${V.play?"⏸":"▶"}</button><button data-v="next" aria-label="المشهد التالي">⏮</button><div class="segs">${V.l.video.map((_,j)=>`<i class="${j<V.i?"on":j===V.i?"cur":""}"></i>`).join("")}</div><button data-v="mute" aria-label="الصوت">${V.mute?"🔇":"🔊"}</button></div>${V.play&&!V.mute&&synth&&!arVoice&&voicesTried>=10?'<p class="small" style="margin:6px 0 0">🔇 لا يوجد صوت عربي مثبّت في هذا الجهاز، لذلك لا تسمع التعليق. تابع النص المكتوب، أو ثبّت صوتًا عربيًا من إعدادات الجهاز.</p>':""}`}
 function runScene(){hush();V.tok++;const sc=V.l.video[V.i];V.ans=null;
 if(sc.q){V.wait=true;drawVid();if(V.play)speak(sc.t,()=>{});return}
 V.wait=false;drawVid();if(V.play)speak(sc.t,nextScene)}
